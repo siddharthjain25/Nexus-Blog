@@ -96,7 +96,7 @@ const CommentItem: React.FC<{
 
       <div className="flex gap-3">
         <div className="flex flex-col items-center shrink-0">
-          <div className="w-8 h-8 rounded-full surface border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 shadow-sm ${isCollapsed ? "opacity-50" : ""}">
+          <div className={`w-8 h-8 rounded-full surface border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 shadow-sm ${isCollapsed ? "opacity-50" : ""}`}>
             <User size={14} />
           </div>
           {!isCollapsed && comment.replies.length > 0 && (
