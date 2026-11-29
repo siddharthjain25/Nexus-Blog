@@ -23,9 +23,14 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
     if (initialPosts) return;
     const fetchPosts = async () => {
       try {
-        const data = await api.getPosts();
-        // Backend now returns sorted posts
-        setPosts(data);
+        if (searchQuery.trim()) {
+          // Use backend search endpoint instead of client-side filtering
+          const data = await api.searchPosts(searchQuery);
+          setPosts(data);
+        } else {
+          const data = await api.getPosts();
+          setPosts(data);
+        }
       } catch (error) {
         console.error('Failed to fetch posts', error);
       } finally {
@@ -33,13 +38,15 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
       }
     };
     fetchPosts();
-  }, []);
+  }, [searchQuery, initialPosts]);
 
-  const filteredPosts = posts.filter(post => 
-    post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase())) ||
-    post.description?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredPosts = searchQuery.trim()
+    ? posts
+    : posts.filter(post =>
+        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        post.description?.toLowerCase().includes(searchQuery.toLowerCase())
+      );
 
   const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
   const paginatedPosts = filteredPosts.slice((currentPage - 1) * postsPerPage, currentPage * postsPerPage);
@@ -49,7 +56,7 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
     return new Date(date).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
     });
   };
 
@@ -68,10 +75,10 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
         <p className="text-slate-400 text-lg max-w-2xl leading-relaxed">
           Browse through our complete collection of technical articles, deep dives, and engineering insights.
         </p>
-        
+
         <div className="relative w-full max-w-2xl pt-4">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 pt-4" size={20} />
-          <input 
+          <input
             type="text"
             placeholder="Search by title, tag, or description..."
             value={searchQuery}
@@ -112,23 +119,23 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
                         {post.username}
                       </Link>
                     </div>
-                    
+
                     <Link to={`/posts/${post.slug}`} className="block group-hover:text-primary transition-colors">
                       <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-3 break-words leading-tight">
                         {post.title}
                       </h3>
                     </Link>
-                    
+
                     <p className="text-slate-400 leading-relaxed line-clamp-2 text-sm sm:text-base break-words">
                       {post.description || post.body?.substring(0, 160) + '...'}
                     </p>
-                    
+
                     <div className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <Link to={`/posts/${post.slug}`} className="inline-flex items-center gap-2 text-primary font-bold text-sm group/btn">
-                        Read Story 
+                        Read Story
                         <ArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
                       </Link>
-                      
+
                       <div className="flex flex-wrap gap-2">
                         {post.tags.slice(0, 3).map(tag => (
                           <span key={tag} className="px-3 py-1 bg-slate-800/50 text-slate-500 text-[10px] font-bold uppercase tracking-wider rounded-full border border-border-subtle">
@@ -150,7 +157,7 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
 
         {totalPages > 1 && (
           <div className="flex justify-center items-center gap-4 pt-10">
-            <button 
+            <button
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1}
               className="px-4 py-2 rounded-xl bg-bg-card border border-border-subtle text-slate-300 disabled:opacity-50 disabled:cursor-not-allowed hover:border-primary/50 hover:text-primary transition-all font-semibold shadow-lg"
@@ -160,7 +167,7 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
             <span className="text-slate-400 font-medium">
               Page {currentPage} of {totalPages}
             </span>
-            <button 
+            <button
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
               className="px-4 py-2 rounded-xl bg-bg-card border border-border-subtle text-slate-300 disabled:opacity-50 disabled:cursor-not-allowed hover:border-primary/50 hover:text-primary transition-all font-semibold shadow-lg"

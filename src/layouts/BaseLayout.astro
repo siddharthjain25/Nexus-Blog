@@ -20,6 +20,8 @@ const { title = 'Nexus Blog', description = 'A minimalist space for thoughts and
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="dns-prefetch" href="https://nuxus-blog-backend.vercel.app" />
+		<link rel="preconnect" href="https://nuxus-blog-backend.vercel.app" />
 	</head>
 	<body class="min-h-dynamic bg-bg-deep selection:bg-primary/30 font-sans overflow-x-hidden w-full">
 		<ReadingProgress client:load />
