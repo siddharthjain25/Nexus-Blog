@@ -42,105 +42,23 @@
   --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ===== Light Theme (default) ===== */
-@theme {
-  --color-bg-body: #ffffff;
-  --color-bg-surface: #f8fafc;
-  --color-bg-card: #ffffff;
-  --color-bg-elevated: #f1f5f9;
-  --color-bg-input: #ffffff;
-  --color-bg-hover: #f1f5f9;
-  --color-bg-active: #e2e8f0;
-
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #94a3b8;
-  --color-text-inverse: #ffffff;
-
-  --color-border: #cbd5e1;
-  --color-border-hover: #94a3b8;
-  --color-border-focus: #3b82f6;
-
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-active: #1e40af;
-  --color-primary-subtle: #dbeafe;
-  --color-primary-text: #1e40af;
-
-  --color-accent: #7c3aed;
-  --color-accent-subtle: #f5f3ff;
-
-  --color-success: #15803d;
-  --color-success-subtle: #dcfce7;
-  --color-success-text: #14532d;
-
-  --color-warning: #d97706;
-  --color-warning-subtle: #fef3c7;
-  --color-warning-text: #92400e;
-
-  --color-error: #dc2626;
-  --color-error-subtle: #fee2e2;
-  --color-error-text: #991b1b;
-
-  --color-shadow: 0 0 0 0 rgb(0 0 0 / 0);
-}
-
-/* ===== Dark Theme ===== */
-@theme (data-theme="dark") {
-  --color-bg-body: #020617;
-  --color-bg-surface: #0f172a;
-  --color-bg-card: #0f172a;
-  --color-bg-elevated: #1e293b;
-  --color-bg-input: #1e293b;
-  --color-bg-hover: #1e293b;
-  --color-bg-active: #334155;
-
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #64748b;
-  --color-text-inverse: #ffffff;
-
-  --color-border: #334155;
-  --color-border-hover: #64748b;
-  --color-border-focus: #60a5fa;
-
-  --color-primary: #3b82f6;
-  --color-primary-hover: #60a5fa;
-  --color-primary-active: #2563eb;
-  --color-primary-subtle: #1e3a8a;
-  --color-primary-text: #bfdbfe;
-
-  --color-accent: #8b5cf6;
-  --color-accent-subtle: #312e81;
-
-  --color-success: #4ade80;
-  --color-success-subtle: #064e3b;
-  --color-success-text: #86efac;
-
-  --color-warning: #fbbf24;
-  --color-warning-subtle: #451a03;
-  --color-warning-text: #fcd34d;
-
-  --color-error: #f87171;
-  --color-error-subtle: #450a0a;
-  --color-error-text: #fecaca;
-
-  --color-shadow: 0 0 0 0 rgb(0 0 0 / 0);
-}
-
 /* Base styles */
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  @apply bg-body text-primary antialiased;
-  transition: background-color var(--transition-base), color var(--transition-base);
+  @apply bg-white text-slate-900 antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+html.dark body {
+  @apply bg-slate-950 text-slate-100;
 }
 
 /* Focus styles for accessibility */
 :focus-visible {
-  outline: 2px solid var(--color-border-focus);
+  outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }
 
@@ -154,17 +72,33 @@ body {
   @apply bg-transparent;
 }
 
+html.dark ::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+
 ::-webkit-scrollbar-thumb {
-  @apply bg-muted/50 rounded-full;
+  @apply bg-slate-500/30 rounded-full;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-600;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-muted/70;
+  @apply bg-slate-500/50;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
 }
 
 /* Selection */
 ::selection {
-  @apply bg-primary/20 text-primary;
+  @apply bg-blue-500/20 text-slate-900;
+}
+
+html.dark ::selection {
+  @apply bg-blue-500/30 text-slate-100;
 }
 
 /* Reduce motion for accessibility */
@@ -181,12 +115,20 @@ body {
 
 /* Utility: glass surface */
 .glass-surface {
-  @apply bg-card/80 backdrop-blur-md border border-border/50;
+  @apply bg-white/80 backdrop-blur-md border border-slate-200/50;
+}
+
+html.dark .glass-surface {
+  @apply bg-slate-950/80 border-slate-800/50;
 }
 
 /* Utility: surface layering */
 .surface {
-  @apply bg-card border border-border rounded-xl;
+  @apply bg-white border border-slate-200 rounded-xl;
+}
+
+html.dark .surface {
+  @apply bg-slate-950 border-slate-800;
 }
 
 .surface-elevated {
@@ -195,7 +137,7 @@ body {
 
 /* Utility: text link */
 .text-link {
-  @apply text-primary hover:text-primary-hover transition-colors;
+  @apply text-blue-600 hover:text-blue-700 transition-colors;
 }
 
 /* Utility: page container */
@@ -220,46 +162,66 @@ body {
 
 /* Utility: input base */
 .input-base {
-  @apply w-full bg-input border border-border rounded-lg px-4 py-3 text-primary
-    placeholder:text-muted focus:border-focus focus:ring-1 focus:ring-focus
-    focus:ring-inset transition-all disabled:bg-surface/50 disabled:text-muted
+  @apply w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900
+    placeholder:text-slate-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500
+    focus:ring-inset transition-all disabled:bg-slate-50/50 disabled:text-slate-500
     disabled:cursor-not-allowed;
+}
+
+html.dark .input-base {
+  @apply bg-slate-900 border-slate-700 text-slate-100 placeholder:text-slate-500;
 }
 
 /* Utility: button base */
 .btn-base {
   @apply inline-flex items-center justify-center rounded-lg px-4 py-3 text-sm font-medium
     transition-all disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none
-    focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2;
+    focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2;
 }
 
 /* Utility: label base */
 .label-base {
-  @apply block text-sm font-semibold text-primary mb-1.5;
+  @apply block text-sm font-semibold text-slate-900 mb-1.5;
+}
+
+html.dark .label-base {
+  @apply text-slate-100;
 }
 
 /* Reading progress bar */
 #reading-progress-bar {
-  @apply h-1 z-[100] bg-primary transition-all duration-150 ease-out shadow-[0_0_10px_rgba(59,130,246,0.4)];
+  @apply h-1 z-[100] bg-blue-600 transition-all duration-150 ease-out shadow-[0_0_10px_rgba(59,130,246,0.4)];
 }
 
 /* Custom Prose Overrides */
 .prose {
-  --tw-prose-body: var(--color-text-secondary);
-  --tw-prose-headings: var(--color-text-primary);
-  --tw-prose-links: var(--color-primary);
-  --tw-prose-bold: var(--color-text-primary);
-  --tw-prose-invert-body: var(--color-text-secondary);
-  --tw-prose-invert-headings: var(--color-text-primary);
-  --tw-prose-invert-links: var(--color-primary);
-  --tw-prose-invert-bold: var(--color-text-primary);
-  --tw-prose-invert-code: var(--color-text-inverse);
+  --tw-prose-body: #475569;
+  --tw-prose-headings: #0f172a;
+  --tw-prose-links: #2563eb;
+  --tw-prose-bold: #0f172a;
+  --tw-prose-invert-body: #475569;
+  --tw-prose-invert-headings: #f8fafc;
+  --tw-prose-invert-links: #3b82f6;
+  --tw-prose-invert-bold: #f8fafc;
+  --tw-prose-invert-code: #f8fafc;
+}
+
+html.dark .prose {
+  --tw-prose-body: #94a3b8;
+  --tw-prose-headings: #f8fafc;
+  --tw-prose-links: #3b82f6;
+  --tw-prose-bold: #f8fafc;
 }
 
 .prose pre {
-  background-color: var(--color-bg-elevated) !important;
-  border: 1px solid var(--color-border) !important;
-  border-radius: var(--radius-lg) !important;
+  background-color: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 0.75rem !important;
+}
+
+html.dark .prose pre {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
 }
 
 .prose code {
@@ -269,6 +231,10 @@ body {
   font-weight: 500 !important;
   font-family: var(--font-mono) !important;
   font-size: 0.875rem !important;
+}
+
+html.dark .prose code {
+  background-color: rgba(30, 41, 59, 0.5) !important;
 }
 
 .prose code::before,
@@ -283,7 +249,13 @@ body {
 .prose h1,
 .prose h2,
 .prose h3 {
-  @apply text-primary font-bold;
+  @apply text-slate-900 font-bold;
+}
+
+html.dark .prose h1,
+html.dark .prose h2,
+html.dark .prose h3 {
+  @apply text-slate-100;
 }
 
 /* Custom scrollbar */
@@ -296,11 +268,11 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  @apply bg-muted/50 rounded-full;
+  @apply bg-slate-500/30 rounded-full;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  @apply bg-muted/70;
+  @apply bg-slate-500/50;
 }
 
 /* Global scrollbar */
@@ -309,13 +281,25 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-body;
+  @apply bg-white;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  @apply bg-slate-950;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-muted rounded-full border-2 border-body;
+  @apply bg-slate-700 rounded-full border-2 border-white;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-600 rounded-full border-2 border-slate-950;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-muted/70;
+  @apply bg-slate-600;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
 }
