@@ -6,11 +6,9 @@ import {
   Menu,
   X,
   BookOpen,
-  LogIn,
   User,
 } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
-import { cn } from "../utils/cn";
 
 const Header = () => {
   const { logout, isAuthenticated, isAdmin, user } = useAuth();
@@ -21,119 +19,103 @@ const Header = () => {
   const isHomePath = location.pathname === "/";
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Brand */}
+    <nav className="navbar">
+      <div className="navbar-inner">
+        {/* Brand */}
+        <Link to="/" className="navbar-brand">
+          <BookOpen size={18} />
+          <span>Nexus <span className="text-muted">Blog</span></span>
+        </Link>
+
+        {/* Desktop Nav */}
+        <div className="hidden md:flex items-center gap-8">
           <Link
             to="/"
-            className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-xl tracking-tight"
+            className={`navbar-link ${isHomePath ? "active" : ""}`}
           >
-            <div className="bg-blue-600 dark:bg-blue-500 p-1.5 rounded-xl text-white">
-              <BookOpen size={20} />
-            </div>
-            <span>Nexus <span className="text-slate-500 dark:text-slate-400">Blog</span></span>
+            Home
           </Link>
-
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <Link to="/posts" className={`navbar-link ${isPostsPath ? "active" : ""}`}>
+            Stories
+          </Link>
+          {isAuthenticated ? (
+            <>
+              {isAdmin && (
+                <Link to="/admin" className={`navbar-link ${isAdminPath ? "active" : ""}`}>
+                  Dashboard
+                </Link>
+              )}
+              <div className="flex items-center gap-6 pl-6 border-l border-border">
+                <Link
+                  to={`/user/${user?.username}`}
+                  className={`navbar-link ${location.pathname === `/user/${user?.username}` ? "active" : ""}`}
+                >
+                  My Stories
+                </Link>
+                <Link
+                  to="/profile"
+                  className={`navbar-link ${location.pathname === "/profile" ? "active" : ""}`}
+                >
+                  <User size={14} className="mr-1.5" />
+                  <span>{user?.username}</span>
+                </Link>
+                <button
+                  onClick={logout}
+                  className="btn-icon text-slate-500 hover:bg-surface-hover hover:text-body rounded-md"
+                >
+                  <LogOut size={14} />
+                </button>
+                <ThemeToggle />
+              </div>
+            </>
+          ) : (
             <Link
-              to="/"
-              className={`text-sm font-medium transition-colors ${isHomePath ? "text-blue-600 dark:text-blue-400" : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"}`}
+              to="/login"
+              className="btn-secondary hover:text-accent-hover"
             >
-              Home
+              Sign In
             </Link>
-            <Link
-              to="/posts"
-              className={`text-sm font-medium transition-colors ${isPostsPath ? "text-blue-600 dark:text-blue-400" : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"}`}
-            >
-              Stories
-            </Link>
-            {isAuthenticated ? (
-              <>
-                {(isAdmin) && (
-                  <Link
-                    to="/admin"
-                    className={`text-sm font-medium transition-colors ${isAdminPath ? "text-blue-600 dark:text-blue-400" : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"}`}
-                  >
-                    Dashboard
-                  </Link>
-                )}
-                <div className="flex items-center gap-6 pl-6 border-l border-slate-200 dark:border-slate-800">
-                  <Link
-                    to={`/user/${user?.username}`}
-                    className={`text-sm font-medium transition-colors ${location.pathname === `/user/${user?.username}` ? "text-blue-600 dark:text-blue-400" : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"}`}
-                  >
-                    My Stories
-                  </Link>
-                  <Link
-                    to="/profile"
-                    className={`text-sm font-medium transition-colors ${location.pathname === "/profile" ? "text-blue-600 dark:text-blue-400" : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"}`}
-                  >
-                    <User size={14} className="mr-1.5" />
-                    <span>{user?.username}</span>
-                  </Link>
-                  <button
-                    onClick={logout}
-                    className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-colors text-sm font-medium"
-                  >
-                    <LogOut size={14} />
-                  </button>
-                  <ThemeToggle />
-                </div>
-              </>
-            ) : (
-              <Link
-                to="/login"
-                className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm font-medium"
-              >
-                <LogIn size={14} />
-                <span>Sign In</span>
-              </Link>
-            )}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2.5 text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800/20 rounded-lg"
-          >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          )}
         </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden btn-icon text-muted hover:bg-surface-hover"
+        >
+          {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
 
       {/* Mobile Menu */}
       <div
-        className={cn(
-          "md:hidden overflow-hidden transition-all duration-300 ease-in-out",
-          isMenuOpen
-            ? "max-h-[500px] border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 pb-4"
-            : "max-h-0",
-        )}
+        className={`
+          md:hidden overflow-hidden transition-all duration-200 ease-in-out
+          ${isMenuOpen ? "max-h-[500px] border-t border-border pb-4 pt-4 mt-4" : "max-h-0"}
+        `}
       >
         <div className="px-4 py-6 space-y-4">
           <Link
             to="/"
             onClick={() => setIsMenuOpen(false)}
-            className={`block px-3 py-2 ${isHomePath ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-slate-800/20 rounded-lg" : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800/20 rounded-lg"}`}
+            className={`block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors ${isHomePath ? "active" : ""}`}
           >
             Home
           </Link>
           <Link
             to="/posts"
             onClick={() => setIsMenuOpen(false)}
-            className={`block px-3 py-2 ${isPostsPath ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-slate-800/20 rounded-lg" : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800/20 rounded-lg"}`}
+            className={`block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors ${isPostsPath ? "active" : ""}`}
           >
             Stories
           </Link>
           {isAuthenticated ? (
             <>
-              {(isAdmin) && (
+              {isAdmin && (
                 <Link
                   to="/admin"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800/20 rounded-lg"
+                  className="block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors"
                 >
                   Dashboard
                 </Link>
@@ -141,14 +123,14 @@ const Header = () => {
               <Link
                 to={`/user/${user?.username}`}
                 onClick={() => setIsMenuOpen(false)}
-                className="block px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800/20 rounded-lg"
+                className="block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors"
               >
                 My Stories
               </Link>
               <Link
                 to="/profile"
                 onClick={() => setIsMenuOpen(false)}
-                className="block px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800/20 rounded-lg"
+                className="block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors"
               >
                 Profile
               </Link>
@@ -157,7 +139,7 @@ const Header = () => {
                   logout();
                   setIsMenuOpen(false);
                 }}
-                className="w-full text-left flex items-center gap-3 text-red-500 dark:text-red-400 px-3 py-2 text-sm font-medium hover:bg-red-500/10 dark:hover:bg-red-900/10 rounded-lg transition-colors"
+                className="block w-full text-left px-3 py-2 text-sm font-medium text-error hover:bg-error-bg rounded-md transition-colors"
               >
                 <LogOut size={18} />
                 <span>Sign Out</span>
@@ -167,7 +149,7 @@ const Header = () => {
             <Link
               to="/login"
               onClick={() => setIsMenuOpen(false)}
-              className="block px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800/20 rounded-lg"
+              className="block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors"
             >
               Sign In
             </Link>

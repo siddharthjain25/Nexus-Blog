@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../services/api";
 import { BlogPost } from "../types";
-import { Calendar, ArrowRight, Search, Hash, Eye, User, Heart } from "lucide-react";
-import { Badge } from "../components/ui/Badge";
+import { Calendar, ArrowRight, Search, Eye, Heart } from "lucide-react";
 
 interface PostsProps {
   initialPosts?: BlogPost[];
@@ -62,102 +61,87 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
 
   if (loading) return (
     <div className="flex justify-center items-center h-[60vh]">
-      <div className="w-8 h-8 border-4 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full animate-spin" />
+      <div className="skeleton w-8 h-8 rounded-full" />
     </div>
   );
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-in fade-in duration-700 pb-20">
-      <header className="space-y-6">
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tighter text-blue-600 dark:text-blue-400">
-          All <span className="text-slate-900 dark:text-slate-100">Stories</span>.
+    <div className="page-container space-y-8 pb-20">
+      <header className="section header-compact">
+        <h1 className="text-3xl font-serif font-semibold text-heading leading-tight mb-1">
+          All stories
         </h1>
-        <p className="text-slate-500 dark:text-slate-400 text-lg max-w-2xl leading-relaxed">
-          Browse through our complete collection of technical articles, deep dives, and engineering insights.
+        <p className="text-muted text-sm line-clamp-2">
+          Browse our complete collection of articles, deep dives, and engineering insights.
         </p>
 
-        <div className="relative w-full max-w-2xl pt-4">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 pt-4" size={20} />
+        <div className="relative w-full max-w-lg mt-4">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-faint" size={16} />
           <input
             type="text"
             placeholder="Search by title, tag, or description..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="input-base"
+            className="input input-lg pl-9"
           />
         </div>
       </header>
 
-      <section className="space-y-8">
-        <div className="grid gap-8">
+      <section>
+        <div className="space-y-5">
           {paginatedPosts.length > 0 ? (
-            paginatedPosts.map(post => (
-              <article key={post.slug} className="surface group hover:border-blue-600/30 dark:hover:border-blue-400/30 transition-all flex flex-col justify-between">
-                <div className="flex flex-col sm:flex-row gap-6">
-                  <div className="flex-1 space-y-4">
-                    <div className="flex items-center gap-4 text-xs font-medium text-slate-500 dark:text-slate-400">
-                      <span className="flex items-center gap-1">
-                        <Calendar size={14} />
-                        {formatDate(post.pubDate || "")}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Eye size={14} />
-                        {post.views || 0}
-                      </span>
-                      <span className="flex items-center gap-1 text-rose-500/80">
-                        <Heart size={14} className="fill-rose-500/20" />
-                        {post.likes || 0}
-                      </span>
-                      <span className="flex items-center gap-1 text-slate-500 dark:text-slate-400">•</span>
-                      <span className="flex items-center gap-1">
-                        <Hash size={14} />
-                        {post.tags?.[0] || "Uncategorized"}
-                      </span>
-                      <span className="flex items-center gap-1 text-slate-500 dark:text-slate-400">•</span>
-                      <Link to={`/user/${post.username}`} className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-bold uppercase tracking-wider text-[10px]">
-                        <User size={12} />
-                        {post.username}
-                      </Link>
-                    </div>
-
-                    <Link to={`/posts/${post.slug}`} className="block group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mb-3 break-words leading-tight">
-                        {post.title}
-                      </h3>
+            <>
+              paginatedPosts.map((post) => (
+              <article key={post.slug} className="surface-sm">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 text-xs text-muted uppercase tracking-wider font-medium">
+                    <Calendar size={12} />
+                    {formatDate(post.pubDate || "")}
+                    <span className="w-1 h-1 bg-faint rounded-full"></span>
+                    {post.tags?.[0] || ""}
+                    <span className="w-1 h-1 bg-faint rounded-full"></span>
+                    <Link to={`/user/${post.username}`} className="text-accent hover:text-accent-hover">
+                      {post.username}
                     </Link>
-
-                    <p className="text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 text-sm sm:text-base break-words">
-                      {post.description || post.body?.substring(0, 160) + "..."}
-                    </p>
-
-                    <div className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                      <Link to={`/posts/${post.slug}`} className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm group/btn">
-                        Read Story
-                        <ArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
-                      </Link>
-
-                      <div className="flex flex-wrap gap-2">
-                        {post.tags.slice(0, 3).map(tag => (
-                          <Badge key={tag} variant="secondary" className="text-[9px]">
-                            {tag}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
+                  </div>
+                  <Link to={`/posts/${post.slug}`} className="block">
+                    <h3 className="text-xl font-semibold text-heading leading-snug group-hover:text-accent transition-colors line-clamp-2">
+                      {post.title}
+                    </h3>
+                  </Link>
+                  <p className="text-sm text-body line-clamp-2 leading-relaxed">
+                    {post.description || post.body?.substring(0, 160) + "..."}
+                  </p>
+                  <div className="flex items-center gap-4 pt-2 border-t border-border">
+                    <span className="flex items-center gap-1 text-xs text-muted">
+                      <Eye size={12} />
+                      {post.views || 0}
+                    </span>
+                    <span className="flex items-center gap-1 text-xs">
+                      <Heart size={12} />
+                      {post.likes || 0}
+                    </span>
+                    <Link
+                      to={`/posts/${post.slug}`}
+                      className="link-sm font-medium text-muted hover:text-accent-hover transition-colors"
+                    >
+                      Read story
+                      <ArrowRight size={14} className="ml-1" />
+                    </Link>
                   </div>
                 </div>
               </article>
             ))
+            </>
           ) : (
-            <div className="text-center py-24 surface border border-slate-200 dark:border-slate-800 rounded-2xl">
-              <p className="text-slate-500 dark:text-slate-400 text-lg">No posts found matching your search.</p>
+            <div className="empty-state">
+              <p className="text-lg">No posts found matching your search.</p>
               {searchQuery.trim() && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="mt-4 inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
+                  className="btn-sm btn-secondary"
                 >
                   Clear search
-                  <ArrowRight size={14} />
                 </button>
               )}
             </div>
@@ -165,21 +149,22 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
         </div>
 
         {totalPages > 1 && (
-          <div className="flex justify-center items-center gap-4 pt-10">
+          <div className="divider mt-8"></div>
+          <div className="flex justify-center items-center gap-3 pt-4">
             <button
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="px-4 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all font-medium shadow-sm"
+              className="btn btn-sm btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Previous
             </button>
-            <span className="text-slate-500 dark:text-slate-400 text-sm font-medium">
+            <span className="text-muted text-xs font-medium">
               Page {currentPage} of {totalPages}
             </span>
             <button
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="px-4 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all font-medium shadow-sm"
+              className="btn btn-sm btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Next
             </button>
