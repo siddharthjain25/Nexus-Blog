@@ -9,13 +9,11 @@ import {
   LogIn,
   User,
 } from "lucide-react";
-import { useTheme } from "../lib/theme";
 import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "../utils/cn";
 
 const Header = () => {
   const { logout, isAuthenticated, isAdmin, user } = useAuth();
-  const { theme, resolvedTheme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const location = useLocation();
   const isAdminPath = location.pathname.startsWith("/admin");

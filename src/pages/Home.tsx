@@ -2,9 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../services/api";
 import { BlogPost } from "../types";
-import { Calendar, ArrowRight, Eye, Zap, User, Heart } from "lucide-react";
+import { Calendar, ArrowRight, Eye, Zap, Heart } from "lucide-react";
 import { HomeSkeleton } from "../components/Skeleton";
-import { Card } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
 import { Avatar } from "../components/ui/Avatar";
 
