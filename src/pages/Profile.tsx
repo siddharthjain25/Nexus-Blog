@@ -1,22 +1,24 @@
-import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { User, Mail, Shield, ShieldCheck, LogOut, Edit2, Save, X, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
+import React, { useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { User, Mail, Shield, ShieldCheck, LogOut, Edit2, Save, X, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Card } from "../components/ui/Card";
+import { Button } from "../components/ui/Button";
+import { Input } from "../components/ui/Input";
 
 const Profile: React.FC = () => {
   const { user, logout, isAdmin, updateUser, isLoading, error } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
-  const [email, setEmail] = useState(user?.email || '');
-  const [fullName, setFullName] = useState(user?.full_name || '');
-  const [bio, setBio] = useState(user?.bio || '');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(user?.email || "");
+  const [fullName, setFullName] = useState(user?.full_name || "");
+  const [bio, setBio] = useState(user?.bio || "");
+  const [password, setPassword] = useState("");
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  // Sync state with user data when it loads or changes
   React.useEffect(() => {
     if (user && !isEditing) {
       setEmail(user.email);
-      setFullName(user.full_name || '');
-      setBio(user.bio || '');
+      setFullName(user.full_name || "");
+      setBio(user.bio || "");
     }
   }, [user, isEditing]);
 
@@ -33,8 +35,8 @@ const Profile: React.FC = () => {
         ...(password ? { password } : {}),
       });
       setIsEditing(false);
-      setPassword('');
-      setSuccessMessage('Profile updated successfully!');
+      setPassword("");
+      setSuccessMessage("Profile updated successfully!");
       setTimeout(() => setSuccessMessage(null), 3000);
     } catch (err) {
       // Error is handled in AuthContext
@@ -44,181 +46,174 @@ const Profile: React.FC = () => {
   const handleCancel = () => {
     setIsEditing(false);
     setEmail(user.email);
-    setFullName(user.full_name || '');
-    setBio(user.bio || '');
-    setPassword('');
+    setFullName(user.full_name || "");
+    setBio(user.bio || "");
+    setPassword("");
   };
 
   return (
     <div className="max-w-2xl mx-auto py-12 px-4">
-      <div className="bg-bg-card rounded-3xl border border-border-subtle overflow-hidden shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
-        {/* Profile Header Background */}
-        <div className="h-32 bg-gradient-to-r from-primary/20 to-blue-500/20" />
-        
+      <Card className="rounded-2xl shadow-xl">
+        <div className="h-24 bg-gradient-to-r from-primary/10 to-primary/5" />
+
         <div className="px-8 pb-8">
           <div className="relative -mt-12 mb-6 flex justify-between items-end">
-            <div className="inline-flex p-1 bg-bg-card rounded-3xl">
-              <div className="w-24 h-24 bg-bg-deep rounded-2xl flex items-center justify-center text-primary border border-border-subtle shadow-xl">
+            <div className="inline-flex p-1 bg-card rounded-2xl">
+              <div className="w-24 h-24 bg-surface rounded-2xl flex items-center justify-center text-primary border border-border shadow-xl">
                 <User size={48} />
               </div>
             </div>
             {!isEditing && (
-              <button
+              <Button
                 onClick={() => setIsEditing(true)}
-                className="flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-xl font-bold transition-all border border-primary/20"
+                className="flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-xl font-bold border border-primary/20"
               >
                 <Edit2 size={18} />
                 Edit Profile
-              </button>
+              </Button>
             )}
           </div>
 
           <div className="space-y-6">
             <div>
-              <h1 className="text-3xl font-extrabold text-white tracking-tight">
+              <h1 className="text-3xl font-bold text-primary tracking-tight">
                 {user.full_name || user.username}
               </h1>
-              <p className="text-slate-400 mt-1">@{user.username}</p>
+              <p className="text-text-muted mt-1">@{user.username}</p>
             </div>
 
             {successMessage && (
-              <div className="flex items-center gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-2xl text-green-400 text-sm animate-in fade-in duration-300">
+              <div className="flex items-center gap-3 p-4 bg-success-subtle border border-success/20 rounded-xl text-success-text">
                 <CheckCircle2 size={18} className="shrink-0" />
-                <p>{successMessage}</p>
+                <p className="text-sm">{successMessage}</p>
               </div>
             )}
 
             {error && (
-              <div className="flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-400 text-sm animate-in shake duration-300">
+              <div className="flex items-center gap-3 p-4 bg-error-subtle border border-error/20 rounded-xl text-error-text">
                 <AlertCircle size={18} className="shrink-0" />
-                <p>{error}</p>
+                <p className="text-sm">{error}</p>
               </div>
             )}
 
             {isEditing ? (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Email</label>
-                    <div className="relative group">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-primary transition-colors" size={18} />
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full pl-12 pr-4 py-4 bg-bg-deep border border-border-subtle rounded-2xl text-sm focus:border-primary/50 outline-none transition-all shadow-inner"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Full Name</label>
-                    <div className="relative group">
-                      <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-primary transition-colors" size={18} />
-                      <input
-                        type="text"
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        className="w-full pl-12 pr-4 py-4 bg-bg-deep border border-border-subtle rounded-2xl text-sm focus:border-primary/50 outline-none transition-all shadow-inner"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1 md:col-span-2">
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Bio</label>
-                    <textarea
-                      value={bio}
-                      onChange={(e) => setBio(e.target.value)}
-                      placeholder="Tell us about yourself..."
-                      rows={4}
-                      className="w-full px-4 py-4 bg-bg-deep border border-border-subtle rounded-2xl text-sm focus:border-primary/50 outline-none transition-all shadow-inner resize-none"
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="label-base">Email</label>
+                    <Input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="john@example.com"
                     />
                   </div>
 
-                  <div className="space-y-1 md:col-span-2">
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">New Password (optional)</label>
-                    <div className="relative group">
-                      <Shield className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-primary transition-colors" size={18} />
-                      <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Leave blank to keep current"
-                        className="w-full pl-12 pr-4 py-4 bg-bg-deep border border-border-subtle rounded-2xl text-sm focus:border-primary/50 outline-none transition-all shadow-inner"
-                      />
-                    </div>
+                  <div className="space-y-2">
+                    <label className="label-base">Full Name</label>
+                    <Input
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="John Doe"
+                    />
                   </div>
                 </div>
 
+                <div className="space-y-2">
+                  <label className="label-base">Bio</label>
+                  <Input
+                    type="text"
+                    value={bio}
+                    onChange={(e) => setBio(e.target.value)}
+                    placeholder="Tell us about yourself..."
+                    className="h-32 resize-none"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label className="label-base">New Password (optional)</label>
+                  <Input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Leave blank to keep current"
+                  />
+                </div>
+
                 <div className="flex gap-4 pt-4">
-                  <button
+                  <Button
                     type="submit"
                     disabled={isLoading}
-                    className="flex-1 flex items-center justify-center gap-2 py-4 px-6 bg-primary hover:bg-blue-600 text-white rounded-2xl font-bold transition-all shadow-lg shadow-primary/25 disabled:opacity-50"
+                    className="flex-1 bg-primary text-white hover:bg-primary-hover shadow-sm"
                   >
-                    {isLoading ? <Loader2 className="animate-spin" size={18} /> : <Save size={18} />}
+                    {isLoading ? <Loader2 className="animate-spin size={18}" /> : <Save size={18} />}
                     Save Changes
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
                     onClick={handleCancel}
                     disabled={isLoading}
-                    className="flex-1 flex items-center justify-center gap-2 py-4 px-6 bg-bg-deep hover:bg-slate-800 text-slate-400 rounded-2xl font-bold transition-all border border-border-subtle"
+                    variant="ghost"
+                    className="flex-1"
                   >
                     <X size={18} />
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </form>
             ) : (
               <>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 bg-bg-deep rounded-2xl border border-border-subtle space-y-1">
-                    <div className="flex items-center gap-2 text-slate-500 mb-1">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="surface p-6">
+                    <div className="flex items-center gap-2 text-text-muted mb-2">
                       <Mail size={16} />
-                      <span className="text-xs font-bold uppercase tracking-widest">Email</span>
+                      <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Email</span>
                     </div>
-                    <p className="text-white font-medium">{user.email}</p>
+                    <p className="text-primary font-medium">{user.email}</p>
                   </div>
 
-                  <div className="p-4 bg-bg-deep rounded-2xl border border-border-subtle space-y-1">
-                    <div className="flex items-center gap-2 text-slate-500 mb-1">
+                  <div className="surface p-6">
+                    <div className="flex items-center gap-2 text-text-muted mb-2">
                       {isAdmin ? <ShieldCheck size={16} className="text-primary" /> : <Shield size={16} />}
-                      <span className="text-xs font-bold uppercase tracking-widest">Role</span>
+                      <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Role</span>
                     </div>
-                    <p className="text-white font-medium">
-                      {isAdmin ? 'Administrator' : 'Community Member'}
+                    <p className="text-primary font-medium">
+                      {isAdmin ? "Administrator" : "Community Member"}
                     </p>
                   </div>
 
                   {user.bio && (
-                    <div className="md:col-span-2 p-4 bg-bg-deep rounded-2xl border border-border-subtle space-y-1">
-                      <div className="flex items-center gap-2 text-slate-500 mb-1">
+                    <div className="surface p-6 md:col-span-2">
+                      <div className="flex items-center gap-2 text-text-muted mb-2">
                         <Edit2 size={16} />
-                        <span className="text-xs font-bold uppercase tracking-widest">Bio</span>
+                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Bio</span>
                       </div>
-                      <p className="text-slate-300 text-sm leading-relaxed">{user.bio}</p>
+                      <p className="text-text-secondary text-sm leading-relaxed">{user.bio}</p>
                     </div>
                   )}
                 </div>
 
-                <div className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row gap-4">
-                  <button
+                <div className="pt-6 border-t border-border flex flex-col sm:flex-row gap-4">
+                  <Button
                     onClick={logout}
-                    className="flex-1 flex items-center justify-center gap-2 py-4 px-6 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-2xl font-bold transition-all border border-red-500/20"
+                    variant="ghost"
+                    className="flex-1 text-error hover:text-error-hover hover:bg-error/10 border border-error/10"
                   >
                     <LogOut size={18} />
                     Sign Out
-                  </button>
+                  </Button>
                 </div>
               </>
             )}
           </div>
         </div>
-      </div>
+      </Card>
     </div>
   );
 };
+
+Profile.displayName = "Profile";
 
 export default Profile;
