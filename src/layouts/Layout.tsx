@@ -8,7 +8,7 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-dynamic bg-bg-deep selection:bg-primary/30 font-sans overflow-x-hidden w-full">
+    <div className="min-h-dynamic bg-bg-deep selection:bg-primary/30 font-sans w-full">
       <ReadingProgress />
       <Header />
       <main className="min-h-[70vh]">
