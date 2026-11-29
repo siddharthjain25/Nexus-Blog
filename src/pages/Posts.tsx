@@ -12,6 +12,12 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
   const [posts, setPosts] = useState<BlogPost[]>(initialPosts || []);
   const [loading, setLoading] = useState(!initialPosts);
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const postsPerPage = 8;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery]);
 
   useEffect(() => {
     if (initialPosts) return;
@@ -34,6 +40,9 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
     post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase())) ||
     post.description?.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+  const paginatedPosts = filteredPosts.slice((currentPage - 1) * postsPerPage, currentPage * postsPerPage);
 
   const formatDate = (date: string) => {
     if (!date) return 'No date';
@@ -74,8 +83,8 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
 
       <section className="space-y-8">
         <div className="grid gap-8">
-          {filteredPosts.length > 0 ? (
-            filteredPosts.map(post => (
+          {paginatedPosts.length > 0 ? (
+            paginatedPosts.map(post => (
               <article key={post.slug} className="group relative bg-bg-card border border-border-subtle rounded-3xl p-6 sm:p-8 hover:border-primary/50 transition-all shadow-lg hover:shadow-primary/5 overflow-hidden break-words w-full">
                 <div className="flex flex-col sm:flex-row gap-6">
                   <div className="flex-1 space-y-4">
@@ -138,6 +147,28 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
             </div>
           )}
         </div>
+
+        {totalPages > 1 && (
+          <div className="flex justify-center items-center gap-4 pt-10">
+            <button 
+              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="px-4 py-2 rounded-xl bg-bg-card border border-border-subtle text-slate-300 disabled:opacity-50 disabled:cursor-not-allowed hover:border-primary/50 hover:text-primary transition-all font-semibold shadow-lg"
+            >
+              Previous
+            </button>
+            <span className="text-slate-400 font-medium">
+              Page {currentPage} of {totalPages}
+            </span>
+            <button 
+              onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+              className="px-4 py-2 rounded-xl bg-bg-card border border-border-subtle text-slate-300 disabled:opacity-50 disabled:cursor-not-allowed hover:border-primary/50 hover:text-primary transition-all font-semibold shadow-lg"
+            >
+              Next
+            </button>
+          </div>
+        )}
       </section>
     </div>
   );
