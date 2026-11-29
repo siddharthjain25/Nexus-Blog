@@ -88,7 +88,7 @@ const PostEditor: React.FC = () => {
 
   if (loading) return (
     <div className="flex justify-center items-center h-64">
-      <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-4 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
@@ -102,19 +102,19 @@ const PostEditor: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <div className="flex items-center gap-6">
-          <Link to="/admin" className="inline-flex items-center gap-2 text-text-muted hover:text-primary transition-colors">
+          <Link to="/admin" className="inline-flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
             <ArrowLeft size={16} />
             <span className="hidden sm:inline">Back</span>
           </Link>
-          <div className="surface border border-border rounded-xl p-1">
+          <div className="surface border border-slate-200 dark:border-slate-800 rounded-xl p-1">
             {viewModeTabs.map((mode) => (
               <button
                 key={mode.id}
                 onClick={() => setViewMode(mode.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                   viewMode === mode.id
-                    ? "bg-primary text-white"
-                    : "text-text-muted hover:text-primary"
+                    ? "bg-blue-600 dark:bg-blue-500 text-white"
+                    : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"
                 } ${mode.id === "split" ? "hidden lg:flex" : ""}`}
               >
                 {mode.icon && <mode.icon size={14} />}
@@ -128,14 +128,14 @@ const PostEditor: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate("/admin")}
-            className="flex-1 md:flex-none px-4 py-2 text-sm font-medium text-text-muted hover:text-primary"
+            className="flex-1 md:flex-none px-4 py-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"
           >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             disabled={saving}
-            className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-primary text-white px-6 py-2.5 rounded-xl hover:bg-primary-hover transition-all shadow-lg shadow-primary/20 font-bold text-sm disabled:opacity-50"
+            className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-blue-600 dark:bg-blue-500 text-white px-6 py-2.5 rounded-xl hover:bg-blue-700 dark:hover:bg-blue-400 transition-all shadow-lg shadow-blue-600/20 dark:shadow-blue-500/20 font-bold text-sm disabled:opacity-50"
           >
             {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
             {isEditing ? "Update" : "Publish"}
@@ -160,70 +160,70 @@ const PostEditor: React.FC = () => {
                       ? post.slug
                       : e.target.value.toLowerCase().replace(/ /g, "-").replace(/[^\w-]/g, ""),
                   })}
-                className="w-full text-3xl font-black bg-transparent border-none outline-none placeholder:text-text-muted text-primary"
+                className="w-full text-3xl font-black bg-transparent border-none outline-none placeholder:text-slate-500 dark:placeholder:text-slate-400 text-blue-600 dark:text-blue-400"
               />
 
               <div className="flex flex-wrap gap-3 items-center text-xs mt-6">
-                <div className="flex items-center gap-2 px-3 py-2 bg-surface border border-border rounded-xl">
-                  <span className="text-text-muted font-mono">slug:</span>
+                <div className="flex items-center gap-2 px-3 py-2 surface border border-slate-200 dark:border-slate-800 rounded-xl">
+                  <span className="text-slate-500 dark:text-slate-400 font-mono">slug:</span>
                   <input
                     type="text"
                     required
                     value={post.slug}
                     readOnly={isEditing}
                     onChange={(e) => setPost({ ...post, slug: e.target.value })}
-                    className="bg-transparent border-none outline-none text-primary font-mono w-40"
+                    className="bg-transparent border-none outline-none text-blue-600 dark:text-blue-400 font-mono w-40"
                   />
                 </div>
 
-                <div className="flex items-center gap-2 px-3 py-2 bg-surface border border-border rounded-xl">
-                  <span className="text-text-muted">Tags:</span>
+                <div className="flex items-center gap-2 px-3 py-2 surface border border-slate-200 dark:border-slate-800 rounded-xl">
+                  <span className="text-slate-500 dark:text-slate-400">Tags:</span>
                   <input
                     type="text"
                     placeholder="tech, react"
                     value={tagString}
                     onChange={(e) => setTagString(e.target.value)}
-                    className="bg-transparent border-none outline-none text-text-secondary w-32"
+                    className="bg-transparent border-none outline-none text-slate-500 dark:text-slate-400 w-32"
                   />
                 </div>
 
-                <label className="flex items-center gap-2 cursor-pointer select-none px-3 py-2 bg-surface border border-border rounded-xl">
+                <label className="flex items-center gap-2 cursor-pointer select-none px-3 py-2 surface border border-slate-200 dark:border-slate-800 rounded-xl">
                   <input
                     type="checkbox"
                     checked={post.draft}
                     onChange={(e) => setPost({ ...post, draft: e.target.checked })}
-                    className="w-4 h-4 rounded border-border bg-surface text-primary focus:ring-primary"
+                    className="w-4 h-4 rounded border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-blue-600 dark:text-blue-400 focus:ring-blue-600 dark:focus:ring-blue-500"
                   />
-                  <span className="text-text-muted">Draft</span>
+                  <span className="text-slate-500 dark:text-slate-400">Draft</span>
                 </label>
               </div>
 
               <div className="flex flex-wrap gap-4 items-center mt-6">
-                <div className="flex items-center gap-3 px-4 py-2 bg-surface border border-border rounded-2xl">
-                  <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">
+                <div className="flex items-center gap-3 px-4 py-2 surface border border-slate-200 dark:border-slate-800 rounded-2xl">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     Schedule
                   </span>
                   <input
                     type="date"
                     value={post.pubDate || ""}
                     onChange={(e) => setPost({ ...post, pubDate: e.target.value })}
-                    className="bg-transparent border-none outline-none text-text-secondary text-xs font-bold"
+                    className="bg-transparent border-none outline-none text-slate-500 dark:text-slate-400 text-xs font-bold"
                   />
                   <input
                     type="time"
                     value={post.pubTime || ""}
                     onChange={(e) => setPost({ ...post, pubTime: e.target.value })}
-                    className="bg-transparent border-none outline-none text-text-secondary text-xs font-bold"
+                    className="bg-transparent border-none outline-none text-slate-500 dark:text-slate-400 text-xs font-bold"
                   />
                 </div>
               </div>
 
               <div className="mt-6">
                 <div className="flex justify-between items-center px-1">
-                  <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider">
+                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     Markdown Content
                   </label>
-                  <div className="flex items-center gap-1 text-[10px] text-text-muted italic">
+                  <div className="flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 italic">
                     <Info size={10} /> Supports GFM
                   </div>
                 </div>
@@ -232,7 +232,7 @@ const PostEditor: React.FC = () => {
                   value={post.body}
                   onChange={(e) => setPost({ ...post, body: e.target.value })}
                   placeholder="Tell your story..."
-                  className="w-full h-[600px] p-6 bg-surface border border-border rounded-3xl text-text-secondary font-mono text-sm focus:border-primary focus:ring-primary outline-none transition-all leading-relaxed shadow-inner overflow-y-auto custom-scrollbar"
+                  className="w-full h-[600px] p-6 surface border border-slate-200 dark:border-slate-800 rounded-3xl text-slate-500 dark:text-slate-400 font-mono text-sm focus:border-blue-600 dark:focus:border-blue-400 focus:ring-blue-600 dark:focus:ring-blue-500 outline-none transition-all leading-relaxed shadow-inner overflow-y-auto custom-scrollbar"
                 />
               </div>
             </Card>
@@ -243,7 +243,7 @@ const PostEditor: React.FC = () => {
           <div className="space-y-6 animate-in slide-in-from-right-4 duration-500 lg:sticky lg:top-24 h-fit max-h-[calc(100vh-120px)] overflow-y-auto pr-2 custom-scrollbar">
             <Card className="p-8 sm:p-12 min-h-[800px]">
               <div className="prose prose-invert max-w-none prose-pre:p-0">
-                <h1 className="text-4xl font-black mb-8 text-primary">
+                <h1 className="text-4xl font-black mb-8 text-blue-600 dark:text-blue-400">
                   {post.title || "Untitled Story"}
                 </h1>
                 <ReactMarkdown

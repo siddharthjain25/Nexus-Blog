@@ -62,22 +62,22 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
 
   if (loading) return (
     <div className="flex justify-center items-center h-[60vh]">
-      <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-4 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-in fade-in duration-700 pb-20">
       <header className="space-y-6">
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tighter text-primary">
-          All <span className="text-text-primary">Stories</span>.
+        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tighter text-blue-600 dark:text-blue-400">
+          All <span className="text-slate-900 dark:text-slate-100">Stories</span>.
         </h1>
-        <p className="text-text-secondary text-lg max-w-2xl leading-relaxed">
+        <p className="text-slate-500 dark:text-slate-400 text-lg max-w-2xl leading-relaxed">
           Browse through our complete collection of technical articles, deep dives, and engineering insights.
         </p>
 
         <div className="relative w-full max-w-2xl pt-4">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted pt-4" size={20} />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 pt-4" size={20} />
           <input
             type="text"
             placeholder="Search by title, tag, or description..."
@@ -92,10 +92,10 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
         <div className="grid gap-8">
           {paginatedPosts.length > 0 ? (
             paginatedPosts.map(post => (
-              <article key={post.slug} className="surface group hover:border-primary/30 transition-all flex flex-col justify-between">
+              <article key={post.slug} className="surface group hover:border-blue-600/30 dark:hover:border-blue-400/30 transition-all flex flex-col justify-between">
                 <div className="flex flex-col sm:flex-row gap-6">
                   <div className="flex-1 space-y-4">
-                    <div className="flex items-center gap-4 text-xs font-medium text-muted">
+                    <div className="flex items-center gap-4 text-xs font-medium text-slate-500 dark:text-slate-400">
                       <span className="flex items-center gap-1">
                         <Calendar size={14} />
                         {formatDate(post.pubDate || "")}
@@ -108,30 +108,30 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
                         <Heart size={14} className="fill-rose-500/20" />
                         {post.likes || 0}
                       </span>
-                      <span className="flex items-center gap-1 text-muted">•</span>
+                      <span className="flex items-center gap-1 text-slate-500 dark:text-slate-400">•</span>
                       <span className="flex items-center gap-1">
                         <Hash size={14} />
                         {post.tags?.[0] || "Uncategorized"}
                       </span>
-                      <span className="flex items-center gap-1 text-muted">•</span>
-                      <Link to={`/user/${post.username}`} className="flex items-center gap-1 hover:text-primary transition-colors font-bold uppercase tracking-wider text-[10px]">
+                      <span className="flex items-center gap-1 text-slate-500 dark:text-slate-400">•</span>
+                      <Link to={`/user/${post.username}`} className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-bold uppercase tracking-wider text-[10px]">
                         <User size={12} />
                         {post.username}
                       </Link>
                     </div>
 
-                    <Link to={`/posts/${post.slug}`} className="block group-hover:text-primary transition-colors">
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-primary mb-3 break-words leading-tight">
+                    <Link to={`/posts/${post.slug}`} className="block group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mb-3 break-words leading-tight">
                         {post.title}
                       </h3>
                     </Link>
 
-                    <p className="text-text-secondary leading-relaxed line-clamp-2 text-sm sm:text-base break-words">
+                    <p className="text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 text-sm sm:text-base break-words">
                       {post.description || post.body?.substring(0, 160) + "..."}
                     </p>
 
                     <div className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                      <Link to={`/posts/${post.slug}`} className="inline-flex items-center gap-2 text-primary font-bold text-sm group/btn">
+                      <Link to={`/posts/${post.slug}`} className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm group/btn">
                         Read Story
                         <ArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
                       </Link>
@@ -149,12 +149,12 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
               </article>
             ))
           ) : (
-            <div className="text-center py-24 surface border border-border rounded-2xl">
-              <p className="text-muted text-lg">No posts found matching your search.</p>
+            <div className="text-center py-24 surface border border-slate-200 dark:border-slate-800 rounded-2xl">
+              <p className="text-slate-500 dark:text-slate-400 text-lg">No posts found matching your search.</p>
               {searchQuery.trim() && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="mt-4 inline-flex items-center gap-2 text-primary font-bold hover:text-primary-hover transition-colors"
+                  className="mt-4 inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
                 >
                   Clear search
                   <ArrowRight size={14} />
@@ -169,17 +169,17 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
             <button
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="px-4 py-2 rounded-lg bg-surface border border-border text-text-secondary disabled:opacity-50 disabled:cursor-not-allowed hover:border-primary hover:text-primary transition-all font-medium shadow-sm"
+              className="px-4 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all font-medium shadow-sm"
             >
               Previous
             </button>
-            <span className="text-muted text-sm font-medium">
+            <span className="text-slate-500 dark:text-slate-400 text-sm font-medium">
               Page {currentPage} of {totalPages}
             </span>
             <button
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="px-4 py-2 rounded-lg bg-surface border border-border text-text-secondary disabled:opacity-50 disabled:cursor-not-allowed hover:border-primary hover:text-primary transition-all font-medium shadow-sm"
+              className="px-4 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all font-medium shadow-sm"
             >
               Next
             </button>

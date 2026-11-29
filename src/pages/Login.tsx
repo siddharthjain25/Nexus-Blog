@@ -28,8 +28,8 @@ const Login: React.FC = () => {
     <div className="min-h-[70vh] flex items-center justify-center p-4">
       <Card className="max-w-md w-full p-0 shadow-xl">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold text-primary">Sign In</CardTitle>
-          <CardDescription className="text-text-secondary text-sm">
+          <CardTitle className="text-2xl font-bold text-blue-600 dark:text-blue-400">Sign In</CardTitle>
+          <CardDescription className="text-slate-500 dark:text-slate-400 text-sm">
             Welcome back to Nexus Blog.
           </CardDescription>
         </CardHeader>
@@ -39,7 +39,7 @@ const Login: React.FC = () => {
               <div className="space-y-1">
                 <label className="label-base">Username</label>
                 <div className="relative group">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-primary transition-colors" size={18} />
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-400 transition-colors" size={18} />
                   <Input
                     type="text"
                     required
@@ -53,7 +53,7 @@ const Login: React.FC = () => {
               <div className="space-y-1">
                 <label className="label-base">Password</label>
                 <div className="relative group">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-primary transition-colors" size={18} />
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-400 transition-colors" size={18} />
                   <Input
                     type="password"
                     required
@@ -66,7 +66,7 @@ const Login: React.FC = () => {
             </div>
 
             {error && (
-              <div className="flex items-center gap-3 p-4 bg-error-subtle border border-error/20 rounded-xl text-error-text">
+              <div className="flex items-center gap-3 p-4 bg-red-500/10 dark:bg-red-900/10 border border-red-500/20 dark:border-red-900/20 rounded-xl text-red-500 dark:text-red-400">
                 <AlertCircle size={18} className="shrink-0" />
                 <p className="text-sm">{error}</p>
               </div>
@@ -75,7 +75,7 @@ const Login: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="btn-base bg-primary text-white hover:bg-primary-hover shadow-sm shadow-primary/15"
+              className="btn-base bg-blue-600 dark:bg-blue-500 text-white hover:bg-blue-700 dark:hover:bg-blue-400 shadow-sm shadow-blue-600/20 dark:shadow-blue-500/20"
             >
               {isLoading ? (
                 <Loader2 className="animate-spin size={20}" />
@@ -84,9 +84,9 @@ const Login: React.FC = () => {
               )}
             </button>
 
-            <p className="text-center text-text-muted text-sm">
+            <p className="text-center text-slate-500 dark:text-slate-400 text-sm">
               Don't have an account?{" "}
-              <Link to="/register" className="text-primary hover:text-primary-hover font-semibold">
+              <Link to="/register" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold">
                 Sign Up
               </Link>
             </p>

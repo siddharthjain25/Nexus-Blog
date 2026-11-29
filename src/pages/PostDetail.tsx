@@ -110,9 +110,9 @@ const PostDetail: React.FC<PostDetailProps> = ({ initialPost }) => {
   if (loading) return <PostDetailSkeleton />;
 
   if (!post) return (
-    <div className="text-center py-24 surface border border-border rounded-2xl">
-      <h2 className="text-2xl font-bold text-primary">Post not found</h2>
-      <Link to="/" className="mt-4 inline-flex items-center gap-2 text-primary font-bold hover:text-primary-hover transition-colors">
+    <div className="text-center py-24 surface border border-slate-200 dark:border-slate-800 rounded-2xl">
+      <h2 className="text-2xl font-bold text-blue-600 dark:text-blue-400">Post not found</h2>
+      <Link to="/" className="mt-4 inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
         Go back home
         <ArrowLeft size={14} />
       </Link>
@@ -132,7 +132,7 @@ const PostDetail: React.FC<PostDetailProps> = ({ initialPost }) => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <Link to="/" className="inline-flex items-center gap-2 text-text-secondary hover:text-primary transition-colors mb-8">
+      <Link to="/" className="inline-flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mb-8">
         <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
         <span>Back to stories</span>
       </Link>
@@ -147,13 +147,13 @@ const PostDetail: React.FC<PostDetailProps> = ({ initialPost }) => {
             ))}
           </div>
 
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-primary leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-blue-600 dark:text-blue-400 leading-tight">
             {post.title}
           </h1>
 
-          <div className="flex items-center gap-6 text-sm text-text-secondary border-b border-border pb-8">
-            <Link to={`/user/${post.username}`} className="flex items-center gap-2 hover:text-primary transition-colors group">
-              <div className="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-muted font-bold border border-border group-hover:border-primary transition-colors">
+          <div className="flex items-center gap-6 text-sm text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-8">
+            <Link to={`/user/${post.username}`} className="flex items-center gap-2 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group">
+              <div className="w-8 h-8 rounded-full surface flex items-center justify-center text-slate-500 dark:text-slate-400 font-bold border border-slate-200 dark:border-slate-800 group-hover:border-blue-600 dark:group-hover:border-blue-400 transition-colors">
                 {post.username[0]?.toUpperCase()}
               </div>
               <span className="font-semibold">{post.username}</span>
@@ -212,7 +212,7 @@ const PostDetail: React.FC<PostDetailProps> = ({ initialPost }) => {
           </ReactMarkdown>
         </div>
 
-        <footer className="mt-20 pt-8 border-t border-border flex justify-between items-center">
+        <footer className="mt-20 pt-8 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
           <div className="flex gap-4 items-center">
             <button
               onClick={handleLike}
@@ -220,7 +220,7 @@ const PostDetail: React.FC<PostDetailProps> = ({ initialPost }) => {
               className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all shadow-lg ${
                 liked
                   ? "bg-rose-500/10 text-rose-500 border border-rose-500/20"
-                  : "bg-surface border border-border text-text-secondary hover:border-primary hover:text-primary"
+                  : "bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400"
               }`}
             >
               <Heart size={20} className={liked ? "fill-rose-500" : ""} />
@@ -233,7 +233,7 @@ const PostDetail: React.FC<PostDetailProps> = ({ initialPost }) => {
               className={`p-2.5 rounded-lg transition-all flex items-center gap-2 text-sm font-medium ${
                 copied
                   ? "bg-green-500/10 text-green-400 border border-green-500/20"
-                  : "text-text-secondary hover:text-primary bg-surface border border-border"
+                  : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
               }`}
             >
               {copied ? (
@@ -248,7 +248,7 @@ const PostDetail: React.FC<PostDetailProps> = ({ initialPost }) => {
               )}
             </button>
           </div>
-          <div className="text-text-muted text-xs italic">
+          <div className="text-slate-500 dark:text-slate-400 text-xs italic">
             Last updated: {new Date(post.pubDate || "").toLocaleDateString()}
           </div>
         </footer>

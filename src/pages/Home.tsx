@@ -47,12 +47,12 @@ const Home: React.FC<HomeProps> = ({ initialPosts }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20 animate-in fade-in duration-700">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-2xl bg-surface border border-border p-8 sm:p-12">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent pointer-events-none" />
+      <section className="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-8 sm:p-12">
+        <div className="absolute inset-0 bg-gradient-to-b from-blue-600/10 to-transparent pointer-events-none" />
         <div className="relative z-10 space-y-8">
           <div className="flex items-center gap-3">
-            <Zap className="w-5 h-5 text-primary" />
-            <h2 className="text-sm font-bold text-primary uppercase tracking-wider">
+            <Zap className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <h2 className="text-sm font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
               Latest Story
             </h2>
           </div>
@@ -69,17 +69,17 @@ const Home: React.FC<HomeProps> = ({ initialPosts }) => {
                 </div>
 
                 <Link to={`/posts/${latestPost.slug}`} className="block">
-                  <h1 className="text-3xl sm:text-4xl font-bold text-primary leading-tight mb-3">
+                  <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 leading-tight mb-3">
                     {latestPost.title}
                   </h1>
                 </Link>
 
-                <p className="text-lg text-text-secondary leading-relaxed line-clamp-3 max-w-2xl">
+                <p className="text-lg text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3 max-w-2xl">
                   {latestPost.description || latestPost.body?.substring(0, 200) + "..."}
                 </p>
 
-                <div className="flex items-center justify-between pt-6 border-t border-border">
-                  <div className="flex items-center gap-4 text-sm text-text-muted">
+                <div className="flex items-center justify-between pt-6 border-t border-slate-200 dark:border-slate-800">
+                  <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
                     <span className="flex items-center gap-1.5">
                       <Calendar size={14} />
                       {formatDate(latestPost.pubDate || "")}
@@ -93,7 +93,7 @@ const Home: React.FC<HomeProps> = ({ initialPosts }) => {
                       {latestPost.likes || 0}
                     </span>
                   </div>
-                  <Link to={`/posts/${latestPost.slug}`} className="inline-flex items-center gap-2 text-primary font-bold text-sm group/btn">
+                  <Link to={`/posts/${latestPost.slug}`} className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm group/btn">
                     Read Full Story
                     <ArrowRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
@@ -101,8 +101,8 @@ const Home: React.FC<HomeProps> = ({ initialPosts }) => {
               </div>
 
               <div className="lg:w-1/2">
-                <div className="h-64 w-full rounded-xl bg-surface border border-border flex items-center justify-center">
-                  <span className="text-muted text-sm">Featured content preview</span>
+                <div className="h-64 w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-center">
+                  <span className="text-slate-500 dark:text-slate-400 text-sm">Featured content preview</span>
                 </div>
               </div>
             </div>
@@ -115,12 +115,12 @@ const Home: React.FC<HomeProps> = ({ initialPosts }) => {
         <section className="space-y-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-primary rounded-full" />
-              <h2 className="text-xl font-bold text-primary uppercase tracking-wider text-xs">
+              <div className="w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full" />
+              <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider text-xs">
                 Recent Stories
               </h2>
             </div>
-            <Link to="/posts" className="text-xs font-bold text-primary hover:text-primary-hover uppercase tracking-wider">
+            <Link to="/posts" className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 uppercase tracking-wider">
               View All
             </Link>
           </div>
@@ -129,27 +129,27 @@ const Home: React.FC<HomeProps> = ({ initialPosts }) => {
             {recentPosts.map((post) => (
               <article
                 key={post.slug}
-                className="surface group hover:border-primary/30 transition-all flex flex-col justify-between"
+                className="surface group hover:border-blue-600/30 dark:hover:border-blue-400/30 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-[10px] font-bold text-muted uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     <Calendar size={12} />
                     {formatDate(post.pubDate || "")}
                   </div>
                   <Link to={`/posts/${post.slug}`}>
-                    <h3 className="text-lg font-bold text-primary group-hover:text-primary-hover transition-colors line-clamp-2 leading-snug">
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
                       {post.title}
                     </h3>
                   </Link>
-                  <p className="text-sm text-text-secondary line-clamp-2 leading-relaxed">
+                  <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
                     {post.description || post.body?.substring(0, 100) + "..."}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Link
                       to={`/user/${post.username}`}
-                      className="flex items-center gap-1.5 text-[10px] font-bold text-muted hover:text-primary transition-colors uppercase tracking-wider"
+                      className="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase tracking-wider"
                     >
                       <Avatar src="" fallback={post.username[0]} size="sm" />
                       <span>{post.username}</span>
@@ -162,7 +162,7 @@ const Home: React.FC<HomeProps> = ({ initialPosts }) => {
                       ))}
                     </div>
                   </div>
-                  <Link to={`/posts/${post.slug}`} className="text-primary hover:translate-x-1 transition-transform">
+                  <Link to={`/posts/${post.slug}`} className="text-blue-600 dark:text-blue-400 hover:translate-x-1 transition-transform">
                     <ArrowRight size={16} />
                   </Link>
                 </div>
@@ -171,7 +171,7 @@ const Home: React.FC<HomeProps> = ({ initialPosts }) => {
           </div>
 
           <div className="pt-6 text-center">
-            <Link to="/posts" className="inline-flex items-center gap-2 bg-surface border border-border rounded-xl px-8 py-4 text-muted font-bold group hover:border-primary hover:text-primary transition-all">
+            <Link to="/posts" className="inline-flex items-center gap-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-8 py-4 text-slate-500 dark:text-slate-400 font-bold group hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all">
               Explore All Stories
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </Link>
@@ -180,9 +180,9 @@ const Home: React.FC<HomeProps> = ({ initialPosts }) => {
       )}
 
       {!loading && posts.length === 0 && (
-        <div className="text-center py-24 border-2 border-dashed border-border rounded-2xl">
-          <p className="text-muted text-lg">No stories published yet.</p>
-          <Link to="/admin/new" className="text-primary hover:text-primary-hover mt-4 inline-block font-bold">
+        <div className="text-center py-24 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+          <p className="text-slate-500 dark:text-slate-400 text-lg">No stories published yet.</p>
+          <Link to="/admin/new" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 mt-4 inline-block font-bold">
             Create your first story
           </Link>
         </div>

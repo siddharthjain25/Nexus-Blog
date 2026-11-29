@@ -89,50 +89,50 @@ const CommentItem: React.FC<{
     <div className={`relative ${depth > 0 ? "mt-3" : "mt-6"}`}>
       {depth > 0 && (
         <div
-          className="absolute left-[-20px] top-0 bottom-0 w-[2px] bg-border hover:bg-primary/40 transition-colors cursor-pointer"
+          className="absolute left-[-20px] top-0 bottom-0 w-[2px] border-slate-200 dark:border-slate-800 hover:bg-blue-600/40 dark:hover:bg-blue-500/40 transition-colors cursor-pointer"
           onClick={() => setIsCollapsed(!isCollapsed)}
         />
       )}
 
       <div className="flex gap-3">
         <div className="flex flex-col items-center shrink-0">
-          <div className={`w-8 h-8 rounded-full bg-surface border border-border flex items-center justify-center text-muted shadow-sm ${isCollapsed ? "opacity-50" : ""}`}>
+          <div className="w-8 h-8 rounded-full surface border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 shadow-sm ${isCollapsed ? "opacity-50" : ""}">
             <User size={14} />
           </div>
           {!isCollapsed && comment.replies.length > 0 && (
-            <div className="w-[2px] grow bg-border mt-2 mb-1" />
+            <div className="w-[2px] grow border-slate-200 dark:border-slate-800 mt-2 mb-1" />
           )}
         </div>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
             {comment.is_deleted ? (
-              <span className="text-xs font-bold text-text-muted italic">
+              <span className="text-xs font-bold text-slate-500 dark:text-slate-400 italic">
                 {comment.username}
               </span>
             ) : (
               <Link
                 to={`/user/${comment.username}`}
-                className={`text-xs font-bold hover:text-primary transition-colors ${comment.username === user?.username ? "text-primary" : "text-white"}`}
+                className={`text-xs font-bold hover:text-blue-600 dark:hover:text-blue-400 transition-colors ${comment.username === user?.username ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-slate-100"}`}
               >
                 {comment.username}
               </Link>
             )}
             {!comment.is_deleted && comment.username === user?.username && (
-              <span className="text-[10px] bg-primary/10 text-primary px-1.5 rounded font-bold uppercase tracking-tighter">
+              <span className="text-[10px] bg-blue-600/10 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 px-1.5 rounded font-bold uppercase tracking-tighter">
                 OP
               </span>
             )}
-            <span className="text-text-muted text-[10px]">•</span>
-            <span className="text-text-muted text-[10px]">{formatDate(comment.created_at)}</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[10px]">•</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[10px]">{formatDate(comment.created_at)}</span>
             {comment.is_edited && !comment.is_deleted && (
-              <span className="text-text-muted text-[10px] italic ml-1 font-medium">
+              <span className="text-slate-500 dark:text-slate-400 text-[10px] italic ml-1 font-medium">
                 • edited
               </span>
             )}
             <button
               onClick={() => setIsCollapsed(!isCollapsed)}
-              className="ml-auto text-text-muted hover:text-primary p-1"
+              className="ml-auto text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 p-1"
             >
               {isCollapsed ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
             </button>
@@ -155,7 +155,7 @@ const CommentItem: React.FC<{
                         setIsEditing(false);
                         setEditContent(comment.content);
                       }}
-                      className="px-3 py-1.5 text-xs font-bold text-text-muted hover:text-primary transition-colors"
+                      className="px-3 py-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                     >
                       Cancel
                     </button>
@@ -166,7 +166,7 @@ const CommentItem: React.FC<{
                         !editContent.trim() ||
                         editContent === comment.content
                       }
-                      className="flex items-center gap-2 px-4 py-1.5 bg-primary hover:bg-primary-hover text-white rounded-lg font-bold text-xs transition-all disabled:opacity-50"
+                      className="flex items-center gap-2 px-4 py-1.5 bg-blue-600 dark:bg-blue-500 hover:bg-blue-700 dark:hover:bg-blue-400 text-white rounded-lg font-bold text-xs transition-all disabled:opacity-50"
                     >
                       {submitting ? <Loader2 className="animate-spin size={12}" /> : <Send size={12} />}
                       Save Changes
@@ -174,7 +174,7 @@ const CommentItem: React.FC<{
                   </div>
                 </form>
               ) : (
-                <p className={`text-sm leading-relaxed mb-2 whitespace-pre-wrap ${comment.is_deleted ? "text-text-muted italic" : "text-text-secondary"}`}>
+                <p className={`text-sm leading-relaxed mb-2 whitespace-pre-wrap ${comment.is_deleted ? "text-slate-500 dark:text-slate-400 italic" : "text-slate-500 dark:text-slate-400"}`}>
                   {comment.content}
                 </p>
               )}
@@ -184,7 +184,7 @@ const CommentItem: React.FC<{
                   {isAuthenticated && depth < 5 && (
                     <button
                       onClick={() => setIsReplying(!isReplying)}
-                      className="flex items-center gap-1.5 text-xs font-bold text-text-muted hover:text-primary transition-colors"
+                      className="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                     >
                       <Reply size={14} />
                       Reply
@@ -193,7 +193,7 @@ const CommentItem: React.FC<{
                   {user?.username === comment.username && (
                     <button
                       onClick={() => setIsEditing(true)}
-                      className="flex items-center gap-1.5 text-xs font-bold text-text-muted hover:text-primary transition-colors"
+                      className="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                     >
                       <Pencil size={14} />
                       Edit
@@ -202,7 +202,7 @@ const CommentItem: React.FC<{
                   {(user?.username === comment.username || isAdmin) && (
                     <button
                       onClick={() => onDelete(comment.id)}
-                      className="flex items-center gap-1.5 text-xs font-bold text-text-muted hover:text-error transition-colors"
+                      className="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-colors"
                     >
                       <Trash2 size={14} />
                       Delete
@@ -224,14 +224,14 @@ const CommentItem: React.FC<{
                     <button
                       type="button"
                       onClick={() => setIsReplying(false)}
-                      className="px-3 py-1.5 text-xs font-bold text-text-muted hover:text-primary transition-colors"
+                      className="px-3 py-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={submitting || !replyContent.trim()}
-                      className="flex items-center gap-2 px-4 py-1.5 bg-primary hover:bg-primary-hover text-white rounded-lg font-bold text-xs transition-all disabled:opacity-50"
+                      className="flex items-center gap-2 px-4 py-1.5 bg-blue-600 dark:bg-blue-500 hover:bg-blue-700 dark:hover:bg-blue-400 text-white rounded-lg font-bold text-xs transition-all disabled:opacity-50"
                     >
                       {submitting ? <Loader2 className="animate-spin" size={12} /> : <Send size={12} />}
                       Reply
@@ -260,7 +260,7 @@ const CommentItem: React.FC<{
               )}
             </>
           ) : (
-            <div className="text-[10px] text-text-muted italic">
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 italic">
               Thread collapsed
             </div>
           )}
@@ -388,14 +388,14 @@ const Comments: React.FC<CommentsProps> = ({ postSlug }) => {
   const commentTree = buildCommentTree(comments);
 
   return (
-    <div className="mt-16 pt-8 border-t border-border max-w-3xl mx-auto">
+    <div className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 max-w-3xl mx-auto">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-2">
-          <MessageSquare size={18} className="text-primary" />
-          <h3 className="text-lg font-bold text-primary uppercase tracking-wider">
+          <MessageSquare size={18} className="text-blue-600 dark:text-blue-400" />
+          <h3 className="text-lg font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
             Discussion
           </h3>
-          <span className="text-text-muted text-sm font-medium">({comments.length})</span>
+          <span className="text-slate-500 dark:text-slate-400 text-sm font-medium">({comments.length})</span>
         </div>
       </div>
 
@@ -414,7 +414,7 @@ const Comments: React.FC<CommentsProps> = ({ postSlug }) => {
             <button
               type="submit"
               disabled={submitting || !newComment.trim()}
-              className="flex items-center gap-2 px-6 py-2 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-primary/20"
+              className="flex items-center gap-2 px-6 py-2 bg-blue-600 dark:bg-blue-500 hover:bg-blue-700 dark:hover:bg-blue-400 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-600/20 dark:shadow-blue-500/20"
             >
               {submitting ? <Loader2 className="animate-spin" size={16} /> : <Send size={16} />}
               Comment
@@ -422,13 +422,13 @@ const Comments: React.FC<CommentsProps> = ({ postSlug }) => {
           </div>
         </form>
       ) : (
-        <div className="mb-12 p-8 surface border border-border border-dashed rounded-3xl text-center">
-          <p className="text-text-muted text-sm mb-4">
+        <div className="mb-12 p-8 surface border border-slate-200 dark:border-slate-800 border-dashed rounded-3xl text-center">
+          <p className="text-slate-500 dark:text-slate-400 text-sm mb-4">
             Log in to join the discussion
           </p>
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 px-6 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-xl font-bold text-sm transition-all border border-primary/20"
+            className="inline-flex items-center gap-2 px-6 py-2 bg-blue-600/10 dark:bg-blue-500/10 hover:bg-blue-600/20 dark:hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-xl font-bold text-sm transition-all border border-blue-600/20 dark:border-blue-500/20"
           >
             Sign in
           </Link>
@@ -437,12 +437,12 @@ const Comments: React.FC<CommentsProps> = ({ postSlug }) => {
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <Loader2 className="animate-spin text-primary/50" size={32} />
+          <Loader2 className="animate-spin text-blue-600/50 dark:text-blue-500/50" size={32} />
         </div>
       ) : (
         <div className="space-y-2">
           {commentTree.length === 0 ? (
-            <div className="text-center py-12 text-text-muted text-sm italic border border-border border-dashed rounded-3xl">
+            <div className="text-center py-12 text-slate-500 dark:text-slate-400 text-sm italic border border-slate-200 dark:border-slate-800 border-dashed rounded-3xl">
               No comments yet. Start the conversation!
             </div>
           ) : (

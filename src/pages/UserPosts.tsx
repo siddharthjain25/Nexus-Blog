@@ -50,7 +50,7 @@ const UserPosts: React.FC = () => {
 
   if (loading) return (
     <div className="flex justify-center items-center h-[60vh]">
-      <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-4 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
@@ -59,19 +59,19 @@ const UserPosts: React.FC = () => {
       <header className="space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-blue-600/10 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 border border-blue-600/20 dark:border-blue-500/20 shrink-0">
               <User size={32} />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-primary tracking-tight">
-                Stories by <span className="text-text-primary">{user?.full_name || username}</span>
+              <h1 className="text-3xl font-bold text-blue-600 dark:text-blue-400 tracking-tight">
+                Stories by <span className="text-slate-900 dark:text-slate-100">{user?.full_name || username}</span>
               </h1>
               {user?.bio && (
-                <p className="text-text-secondary text-sm mt-2 max-w-xl leading-relaxed italic">
+                <p className="text-slate-500 dark:text-slate-400 text-sm mt-2 max-w-xl leading-relaxed italic">
                   {user.bio}
                 </p>
               )}
-              <p className="text-text-muted text-[10px] font-bold uppercase tracking-widest mt-4">
+              <p className="text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-widest mt-4">
                 {posts.length} {posts.length === 1 ? "Published Story" : "Published Stories"}
               </p>
             </div>
@@ -80,9 +80,9 @@ const UserPosts: React.FC = () => {
           {isOwner && (
             <Link
               to="/profile"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface border border-border hover:border-primary hover:text-primary rounded-2xl font-bold text-sm transition-all shadow-sm"
+              className="inline-flex items-center justify-center gap-2 surface border border-slate-200 dark:border-slate-800 hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 rounded-2xl font-bold text-sm transition-all shadow-sm"
             >
-              <Edit2 size={16} className="text-primary group-hover:scale-110 transition-transform" />
+              <Edit2 size={16} className="text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform" />
               Edit Profile
             </Link>
           )}
@@ -92,14 +92,14 @@ const UserPosts: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {posts.length > 0 ? (
           posts.map((post) => (
-            <article key={post.slug} className="surface group hover:border-primary/30 transition-all flex flex-col justify-between shadow-sm">
+            <article key={post.slug} className="surface group hover:border-blue-600/30 dark:hover:border-blue-400/30 transition-all flex flex-col justify-between shadow-sm">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3 text-[10px] font-bold text-muted uppercase tracking-wider">
+                  <div className="flex items-center gap-3 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     <Calendar size={12} />
                     {formatDate(post.pubDate || "")}
                   </div>
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold text-muted">
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
                     <Eye size={12} />
                     {post.views}
                   </div>
@@ -110,12 +110,12 @@ const UserPosts: React.FC = () => {
                 </div>
 
                 <Link to={`/posts/${post.slug}`}>
-                  <h3 className="text-xl font-bold text-primary group-hover:text-primary-hover transition-colors line-clamp-2 leading-tight">
+                  <h3 className="text-xl font-bold text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors line-clamp-2 leading-tight">
                     {post.title}
                   </h3>
                 </Link>
 
-                <p className="text-text-secondary text-sm line-clamp-3 leading-relaxed">
+                <p className="text-slate-500 dark:text-slate-400 text-sm line-clamp-3 leading-relaxed">
                   {post.description || post.body?.substring(0, 150) + "..."}
                 </p>
 
@@ -128,8 +128,8 @@ const UserPosts: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-border flex items-center justify-between">
-                <Link to={`/posts/${post.slug}`} className="text-primary font-bold text-sm flex items-center gap-2 group/btn">
+              <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <Link to={`/posts/${post.slug}`} className="text-blue-600 dark:text-blue-400 font-bold text-sm flex items-center gap-2 group/btn">
                   Read Story
                   <ArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
                 </Link>
@@ -142,10 +142,10 @@ const UserPosts: React.FC = () => {
             </article>
           ))
         ) : (
-          <div className="col-span-full text-center py-24 border-2 border-dashed border-border rounded-2xl">
-            <BookOpen size={48} className="mx-auto text-muted mb-4" />
-            <p className="text-muted text-lg">This user hasn't published any stories yet.</p>
-            <Link to="/" className="text-primary hover:text-primary-hover mt-4 inline-block font-bold">
+          <div className="col-span-full text-center py-24 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+            <BookOpen size={48} className="mx-auto text-slate-500 dark:text-slate-400 mb-4" />
+            <p className="text-slate-500 dark:text-slate-400 text-lg">This user hasn't published any stories yet.</p>
+            <Link to="/" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 mt-4 inline-block font-bold">
               Explore other stories
             </Link>
           </div>
