@@ -14,7 +14,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "../utils/cn";
 
 const Header = () => {
-  const { logout, isAuthenticated, isAdmin, isAuthor, user } = useAuth();
+  const { logout, isAuthenticated, isAdmin, user } = useAuth();
   const { theme, resolvedTheme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const location = useLocation();
@@ -53,7 +53,7 @@ const Header = () => {
             </Link>
             {isAuthenticated ? (
               <>
-                {(isAdmin || isAuthor) && (
+                {(isAdmin) && (
                   <Link
                     to="/admin"
                     className={`text-sm font-medium transition-colors ${isAdminPath ? "text-primary" : "text-muted hover:text-primary"}`}
@@ -131,7 +131,7 @@ const Header = () => {
           </Link>
           {isAuthenticated ? (
             <>
-              {(isAdmin || isAuthor) && (
+              {(isAdmin) && (
                 <Link
                   to="/admin"
                   onClick={() => setIsMenuOpen(false)}

@@ -41,14 +41,14 @@ const icons = {
 };
 
 export const Toast: React.FC<ToastProps> = ({
-  id,
+  id: _id,
   title,
   description,
   variant = "info",
   onClose,
-  duration = 5000,
+  duration: _duration = 5000,
 }) => {
-  const { bg, border, icon } = variants[variant];
+  const { bg, border } = variants[variant];
 
   return (
     <div
