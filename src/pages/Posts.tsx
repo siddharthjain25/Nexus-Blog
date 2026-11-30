@@ -91,7 +91,7 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
         <div className="space-y-5">
           {paginatedPosts.length > 0 ? (
             <>
-              paginatedPosts.map((post) => (
+              {paginatedPosts.map((post) => (
               <article key={post.slug} className="surface-sm">
                 <div className="space-y-2">
                   <div className="flex items-center gap-3 text-xs text-muted uppercase tracking-wider font-medium">
@@ -131,7 +131,7 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
                   </div>
                 </div>
               </article>
-            ))
+            ))}
             </>
           ) : (
             <div className="empty-state">
