@@ -149,6 +149,7 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
         </div>
 
         {totalPages > 1 && (
+          <>
           <div className="divider mt-8"></div>
           <div className="flex justify-center items-center gap-3 pt-4">
             <button
@@ -169,6 +170,7 @@ const Posts: React.FC<PostsProps> = ({ initialPosts }) => {
               Next
             </button>
           </div>
+          </>
         )}
       </section>
     </div>
