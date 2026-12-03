@@ -50,11 +50,11 @@
    ========================================================================== */
 :root {
   /* Surfaces */
-  --color-bg-page: #eff1f5;
-  --color-bg-surface: #ccd0da;
-  --color-bg-surface-hover: #bcc0cc;
-  --color-bg-input: #eff1f5;
-  --color-bg-active: #acb0be;
+  --color-bg-page: #fceeff;
+  --color-bg-surface: #f8f5f2;
+  --color-bg-surface-hover: #e9e7e3;
+  --color-bg-input: #fceeff;
+  --color-bg-active: #e9e7e3;
 
   /* Dividers */
   --divide-border: var(--color-border);
@@ -66,35 +66,41 @@
   --color-text-faint: #7c7f93;
 
   /* Borders */
-  --color-border: #acb0be;
-  --color-border-hover: #8c8fa1;
-  --color-border-focus: #1e66f5;
+  --color-border: #d9e0e1;
+  --color-border-hover: #c9d0d1;
+  --color-border-focus: #3391ff;
 
   /* Accent (Blue) */
-  --color-accent: #1e66f5;
-  --color-accent-hover: #184cd3;
-  --color-accent-subtle: #e0e3ec;
+  --color-accent: #3391ff;
+  --color-accent-hover: #2f83e9;
+  --color-accent-subtle: #e8f0fe;
 
   /* Status */
-  --color-success: #40a02b;
-  --color-success-bg: #dcefdf;
-  --color-success-border: #b6d9bd;
+  --color-success: #1a7f37;
+  --color-success-bg: #daef8f;
+  --color-success-border: #689b4f;
   --color-error: #d20f39;
   --color-error-bg: #f7dede;
   --color-error-border: #d9b6ba;
 
-  --color-shadow: 0 0 0 0 rgb(0 0 0 / 0);
+  --color-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 /* ==========================================================================
    Dark theme — Catppuccin Mocha semantic tokens (default)
    ========================================================================== */
 html.dark {
+  /* Base colors — Catppuccin Mocha */
+  --color-base-mantle: #1e1e2e;
+  --color-base-crust: #11111b;
+  --color-base-icon: #7f849c;
+  --color-base-overlay: rgba(30, 30, 46, 0.8);
+
   /* Surfaces */
   --color-bg-page: #1e1e2e;
   --color-bg-surface: #313244;
   --color-bg-surface-hover: #45475a;
-  --color-bg-input: #1e1e2e;
+  --color-bg-input: #313244;
   --color-bg-active: #585b70;
 
   /* Dividers */
@@ -104,7 +110,7 @@ html.dark {
   --color-text-heading: #cdd6f4;
   --color-text-body: #bac2de;
   --color-text-muted: #a6adc8;
-  --color-text-faint: #585b70;
+  --color-text-faint: #6c7086;
 
   /* Borders */
   --color-border: #45475a;
@@ -116,13 +122,19 @@ html.dark {
   --color-accent-hover: #74c7ec;
   --color-accent-subtle: #313244;
 
-  /* Status */
+  /* Status — Mocha colors */
   --color-success: #a6e3a1;
-  --color-success-bg: #585b70;
+  --color-success-bg: #313244;
   --color-success-border: #a6e3a1;
   --color-error: #f38ba8;
-  --color-error-bg: #585b70;
+  --color-error-bg: #313244;
   --color-error-border: #f38ba8;
+  --color-warning: #f9a825;
+  --color-warning-bg: #313244;
+  --color-warning-border: #f9a825;
+  --color-info: #b4befa;
+  --color-info-bg: #313244;
+  --color-info-border: #b4befa;
 
   --color-shadow: 0 0 0 0 rgb(0 0 0 / 0);
 }
@@ -649,6 +661,37 @@ html.dark ::-webkit-scrollbar-thumb {
   max-width: none;
 }
 
+/* Tailwind typography plugin customizations */
+:where(.article-body, .prose):where([data-theme~="dark"], .dark) {
+  --tw-prose-body: var(--color-text-body);
+  --tw-prose-headings: var(--color-text-heading);
+  --tw-prose-headings-hover: var(--color-accent);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-links-hover: var(--color-accent-hover);
+  --tw-prose-code: var(--color-text-body);
+  --tw-prose-code-bg: var(--color-bg-surface);
+  --tw-prose-code-border: var(--color-border);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quote-text: var(--color-text-muted);
+  --tw-prose-quote-border: var(--color-peach, #fdcb6e);
+  --tw-prose-bullet: var(--color-subtext1, #6c7086);
+}
+
+:where(.article-body, .prose):where([data-theme~="light"], :not(.dark)) {
+  --tw-prose-body: var(--color-text-body);
+  --tw-prose-headings: var(--color-text-heading);
+  --tw-prose-headings-hover: var(--color-accent);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-links-hover: var(--color-accent-hover);
+  --tw-prose-code: var(--color-text-body);
+  --tw-prose-code-bg: var(--color-bg-surface);
+  --tw-prose-code-border: var(--color-border);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quote-text: var(--color-text-muted);
+  --tw-prose-quote-border: var(--color-mascarine, #3391ff);
+  --tw-prose-bullet: var(--color-subtext1, #6c6f85);
+}
+
 .article-body p {
   margin-bottom: 1.5rem;
 }
@@ -717,6 +760,18 @@ html.dark ::-webkit-scrollbar-thumb {
   color: var(--color-text-muted);
   font-style: italic;
   margin-bottom: 1.5rem;
+}
+
+/* Catppuccin Mocha/Latte semantic tokens */
+:root {
+  --color-mauve: #cba6f7;
+  --color-peach: #f9a825;
+  --color-mascarine: #3391ff;
+}
+
+html.dark {
+  --color-mauve: #cba6f7;
+  --color-peach: #f9a825;
 }
 
 .article-body table {
