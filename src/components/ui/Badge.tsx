@@ -10,10 +10,10 @@ export const Badge = React.forwardRef<
   BadgeProps
 >(({ className, variant = "default", children, ...props }, ref) => {
   const variants = {
-    default: "badge badge-neutral",
-    secondary: "badge badge-neutral",
+    default: "badge badge-default",
+    secondary: "badge badge-default",
     success: "badge badge-success",
-    warning: "badge badge-neutral",
+    warning: "badge badge-default",
     error: "badge badge-error",
     primary: "badge badge-accent",
     accent: "badge badge-accent",

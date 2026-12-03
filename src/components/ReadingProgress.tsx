@@ -20,12 +20,12 @@ const ReadingProgress = () => {
 
   return (
     <div
-      className="fixed top-0 left-0 w-full h-px z-[50] bg-transparent"
+      className="fixed top-0 left-0 w-full h-px z-[50]"
       id="reading-progress-container"
     >
       <div
         id="reading-progress-bar"
-        className="h-full shadow-[0_0_10px_rgba(59,130,246,0.4)]"
+        className="h-full"
         style={{ width: `${completion}%` }}
       />
     </div>

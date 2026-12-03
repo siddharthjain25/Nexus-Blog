@@ -19,12 +19,13 @@ const Header = () => {
   const isHomePath = location.pathname === "/";
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main navigation">
       <div className="navbar-inner">
         {/* Brand */}
-        <Link to="/" className="navbar-brand">
+        <Link to="/" className="navbar-brand" aria-label="Nexus Blog — home">
           <BookOpen size={18} />
-          <span>Nexus <span className="text-muted">Blog</span></span>
+          <span className="font-serif">Nexus</span>
+          <span className="text-muted">Blog</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -32,16 +33,25 @@ const Header = () => {
           <Link
             to="/"
             className={`navbar-link ${isHomePath ? "active" : ""}`}
+            aria-current={isHomePath ? "page" : undefined}
           >
             Home
           </Link>
-          <Link to="/posts" className={`navbar-link ${isPostsPath ? "active" : ""}`}>
+          <Link
+            to="/posts"
+            className={`navbar-link ${isPostsPath ? "active" : ""}`}
+            aria-current={isPostsPath ? "page" : undefined}
+          >
             Stories
           </Link>
           {isAuthenticated ? (
             <>
               {isAdmin && (
-                <Link to="/admin" className={`navbar-link ${isAdminPath ? "active" : ""}`}>
+                <Link
+                  to="/admin"
+                  className={`navbar-link ${isAdminPath ? "active" : ""}`}
+                  aria-current={isAdminPath ? "page" : undefined}
+                >
                   Dashboard
                 </Link>
               )}
@@ -61,7 +71,8 @@ const Header = () => {
                 </Link>
                 <button
                   onClick={logout}
-                  className="btn-icon text-slate-500 hover:bg-surface-hover hover:text-body rounded-md"
+                  className="btn-icon text-muted hover:bg-surface-hover hover:text-heading rounded-md"
+                  aria-label="Sign out"
                 >
                   <LogOut size={14} />
                 </button>
@@ -71,7 +82,7 @@ const Header = () => {
           ) : (
             <Link
               to="/login"
-              className="btn-secondary hover:text-accent-hover"
+              className="btn-secondary"
             >
               Sign In
             </Link>
@@ -81,7 +92,9 @@ const Header = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="md:hidden btn-icon text-muted hover:bg-surface-hover"
+          className="md:hidden btn-icon text-muted hover:bg-surface-hover rounded-md"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
           {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -89,23 +102,24 @@ const Header = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`
-          md:hidden overflow-hidden transition-all duration-200 ease-in-out
-          ${isMenuOpen ? "max-h-[500px] border-t border-border pb-4 pt-4 mt-4" : "max-h-0"}
-        `}
+        id="mobile-menu"
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out
+          ${isMenuOpen ? "max-h-[600px] border-t border-border pb-6 pt-6 mt-4" : "max-h-0"}`}
       >
-        <div className="px-4 py-6 space-y-4">
+        <div className="px-4 py-8 space-y-6">
           <Link
             to="/"
             onClick={() => setIsMenuOpen(false)}
-            className={`block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors ${isHomePath ? "active" : ""}`}
+            className={`block px-3 py-2.5 text-sm font-medium text-muted rounded-md transition-colors ${isHomePath ? "active" : ""}`}
+            aria-current={isHomePath ? "page" : undefined}
           >
             Home
           </Link>
           <Link
             to="/posts"
             onClick={() => setIsMenuOpen(false)}
-            className={`block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors ${isPostsPath ? "active" : ""}`}
+            className={`block px-3 py-2.5 text-sm font-medium text-muted rounded-md transition-colors ${isPostsPath ? "active" : ""}`}
+            aria-current={isPostsPath ? "page" : undefined}
           >
             Stories
           </Link>
@@ -115,7 +129,7 @@ const Header = () => {
                 <Link
                   to="/admin"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors"
+                  className="block px-3 py-2.5 text-sm font-medium text-muted rounded-md transition-colors"
                 >
                   Dashboard
                 </Link>
@@ -123,14 +137,14 @@ const Header = () => {
               <Link
                 to={`/user/${user?.username}`}
                 onClick={() => setIsMenuOpen(false)}
-                className="block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors"
+                className="block px-3 py-2.5 text-sm font-medium text-muted rounded-md transition-colors"
               >
                 My Stories
               </Link>
               <Link
                 to="/profile"
                 onClick={() => setIsMenuOpen(false)}
-                className="block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors"
+                className="block px-3 py-2.5 text-sm font-medium text-muted rounded-md transition-colors"
               >
                 Profile
               </Link>
@@ -139,17 +153,17 @@ const Header = () => {
                   logout();
                   setIsMenuOpen(false);
                 }}
-                className="block w-full text-left px-3 py-2 text-sm font-medium text-error hover:bg-error-bg rounded-md transition-colors"
+                className="block w-full text-left px-3 py-2.5 text-sm font-medium text-error hover:bg-error-bg rounded-md transition-colors"
               >
-                <LogOut size={18} />
-                <span>Sign Out</span>
+                <LogOut size={18} className="mr-2" />
+                Sign Out
               </button>
             </>
           ) : (
             <Link
               to="/login"
               onClick={() => setIsMenuOpen(false)}
-              className="block px-3 py-2 text-sm font-medium text-muted rounded-md transition-colors"
+              className="block px-3 py-2.5 text-sm font-medium text-muted rounded-md transition-colors"
             >
               Sign In
             </Link>

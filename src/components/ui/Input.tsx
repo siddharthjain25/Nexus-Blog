@@ -14,12 +14,12 @@ export const Input = React.forwardRef<
   return (
     <div className="space-y-1">
       {label && (
-        <label className="label-base">{label}</label>
+        <label className="label">{label}</label>
       )}
       <input
         ref={ref}
         className={cn(
-          "input-base",
+          "input",
           error && "border-error focus:ring-error",
           className,
         )}

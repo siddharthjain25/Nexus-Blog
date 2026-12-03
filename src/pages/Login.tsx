@@ -18,7 +18,7 @@ const Login: React.FC = () => {
     try {
       await login(username, password);
       navigate(from, { replace: true });
-    } catch (err) {
+    } catch {
       // Error is handled in AuthContext
     }
   };

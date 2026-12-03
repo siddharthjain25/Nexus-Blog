@@ -8,7 +8,7 @@ export const Skeleton = ({ className }: SkeletonProps) => {
   return (
     <div
       className={cn(
-        "animate-pulse bg-muted rounded-lg",
+        "skeleton",
         className,
       )}
     />
@@ -17,19 +17,19 @@ export const Skeleton = ({ className }: SkeletonProps) => {
 
 export const HomeSkeleton = () => {
   return (
-    <div className="space-y-16 animate-in fade-in duration-700">
+    <div className="space-y-16">
       <div className="space-y-6">
         <Skeleton className="h-12 w-3/4 sm:h-16" />
         <Skeleton className="h-4 w-full max-w-2xl" />
         <Skeleton className="h-4 w-5/6 max-w-xl" />
         <div className="pt-4">
-          <Skeleton className="h-14 w-full max-w-md rounded-2xl" />
+          <Skeleton className="h-14 w-full max-w-md rounded-xl" />
         </div>
       </div>
 
       <div className="space-y-8">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="surface border border-border rounded-3xl p-6 sm:p-8 space-y-4">
+          <div key={i} className="surface p-6 md:p-8 space-y-4">
             <div className="flex gap-4">
               <Skeleton className="h-4 w-24" />
               <Skeleton className="h-4 w-24" />
@@ -55,7 +55,7 @@ export const HomeSkeleton = () => {
 
 export const PostDetailSkeleton = () => {
   return (
-    <div className="max-w-4xl mx-auto space-y-12 animate-in fade-in duration-700">
+    <div className="max-w-4xl mx-auto space-y-12">
       <Skeleton className="h-6 w-32" />
 
       <div className="space-y-6">
@@ -78,7 +78,7 @@ export const PostDetailSkeleton = () => {
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-3/4" />
-        <Skeleton className="h-64 w-full rounded-2xl mt-8" />
+        <Skeleton className="h-64 w-full rounded-xl mt-8" />
         <Skeleton className="h-4 w-full mt-8" />
         <Skeleton className="h-4 w-5/6" />
       </div>

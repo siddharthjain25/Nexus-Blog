@@ -126,7 +126,7 @@ export const api = {
       await axiosInstance.post(`/posts/${slug}/view`, {}, {
         headers: {},
       });
-    } catch (e) {
+    } catch {
       // Ignore tracking errors
     }
   },

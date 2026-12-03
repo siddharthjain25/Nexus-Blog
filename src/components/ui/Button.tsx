@@ -13,15 +13,16 @@ export const Button = React.forwardRef<
   ButtonProps
 >(({ className, variant = "primary", size = "md", isLoading, children, ...props }, ref) => {
   const variants = {
-    primary: "bg-primary text-white hover:bg-primary-hover active:bg-primary-active shadow-sm shadow-primary/15",
+    primary:
+      "bg-accent border-accent text-[#11111b] hover:bg-accent-hover hover:border-accent-hover shadow-sm shadow-accent/20",
     secondary:
-      "bg-surface text-primary hover:bg-active border border-border shadow-sm",
+      "bg-transparent border-border text-body hover:bg-surface-hover hover:border-border-hover",
     ghost:
-      "text-text-secondary hover:text-primary hover:bg-active",
+      "text-muted hover:bg-surface-hover hover:text-body",
     danger:
-      "bg-error text-white hover:bg-error active:bg-error shadow-sm",
+      "bg-error border-error text-[#11111b] hover:bg-error/90 hover:border-error shadow-sm shadow-error/20",
     outline:
-      "border border-border text-text-secondary hover:border-primary hover:text-primary",
+      "border border-border text-text-secondary hover:border-accent hover:text-accent",
   };
 
   const sizes = {
@@ -34,7 +35,7 @@ export const Button = React.forwardRef<
     <button
       ref={ref}
       className={cn(
-        "btn-base",
+        "btn",
         variants[variant],
         sizes[size],
         className,

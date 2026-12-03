@@ -18,14 +18,25 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [storedTheme, setStoredTheme] = useState<Theme>("system");
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
+  const [storedTheme, setStoredTheme] = useState<Theme>('system');
+  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
   const [mounted, setMounted] = useState(false);
+
+  function updateResolvedTheme() {
+    if (storedTheme === 'system') {
+      const systemPrefersDark =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setResolvedTheme(systemPrefersDark ? 'dark' : 'light');
+    } else {
+      setResolvedTheme(storedTheme);
+    }
+  }
 
   useEffect(() => {
     setMounted(true);
     // Load saved theme from localStorage
-    const saved = localStorage.getItem("nexus-theme") as Theme | null;
+    const saved = localStorage.getItem('nexus-theme') as Theme | null;
     if (saved) {
       setStoredTheme(saved);
     }
@@ -35,17 +46,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     updateResolvedTheme();
   }, [storedTheme]);
-
-  function updateResolvedTheme() {
-    if (storedTheme === "system") {
-      const systemPrefersDark =
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches;
-      setResolvedTheme(systemPrefersDark ? "dark" : "light");
-    } else {
-      setResolvedTheme(storedTheme);
-    }
-  }
 
   function setTheme(theme: Theme) {
     setStoredTheme(theme);

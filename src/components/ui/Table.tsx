@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "../../utils/cn";
 
-export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {}
+export type TableProps = React.HTMLAttributes<HTMLTableElement>;
 
 export const Table = React.forwardRef<
   HTMLTableElement,
@@ -22,7 +22,8 @@ export const Table = React.forwardRef<
 
 Table.displayName = "Table";
 
-export interface TableHeaderProps extends React.HTMLAttributes<HTMLTableSectionElement> {}
+export type TableHeaderProps =
+  React.HTMLAttributes<HTMLTableSectionElement>;
 
 export const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
@@ -41,7 +42,8 @@ export const TableHeader = React.forwardRef<
 
 TableHeader.displayName = "TableHeader";
 
-export interface TableBodyProps extends React.HTMLAttributes<HTMLTableSectionElement> {}
+export type TableBodyProps =
+  React.HTMLAttributes<HTMLTableSectionElement>;
 
 export const TableBody = React.forwardRef<
   HTMLTableSectionElement,
@@ -72,7 +74,7 @@ export const TableRow = React.forwardRef<
     <tr
       ref={ref}
       className={cn(
-        hoverable && "hover:bg-active transition-colors",
+        hoverable && "hover:bg-surface-hover transition-colors",
         className,
       )}
       {...props}
@@ -84,7 +86,7 @@ export const TableRow = React.forwardRef<
 
 TableRow.displayName = "TableRow";
 
-export interface TableHeadProps extends React.HTMLAttributes<HTMLTableCellElement> {}
+export type TableHeadProps = React.HTMLAttributes<HTMLTableCellElement>;
 
 export const TableHead = React.forwardRef<
   HTMLTableCellElement,
@@ -106,7 +108,7 @@ export const TableHead = React.forwardRef<
 
 TableHead.displayName = "TableHead";
 
-export interface TableCellProps extends React.HTMLAttributes<HTMLTableCellElement> {}
+export type TableCellProps = React.HTMLAttributes<HTMLTableCellElement>;
 
 export const TableCell = React.forwardRef<
   HTMLTableCellElement,
@@ -115,7 +117,7 @@ export const TableCell = React.forwardRef<
   return (
     <td
       ref={ref}
-      className={cn("px-4 py-3.5 text-sm text-primary border-t border-border", className)}
+      className={cn("px-4 py-3.5 text-sm text-body border-t border-border", className)}
       {...props}
     >
       {children}

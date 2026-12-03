@@ -22,7 +22,7 @@ export const Card = React.forwardRef<
       ref={ref}
       className={cn(
         "surface",
-        elevated && "shadow-lg",
+        elevated && "shadow-md",
         paddingClasses[padding],
         className,
       )}
@@ -35,7 +35,7 @@ export const Card = React.forwardRef<
 
 Card.displayName = "Card";
 
-export interface CardHeaderProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type CardHeaderProps = React.HTMLAttributes<HTMLDivElement>;
 
 export const CardHeader = React.forwardRef<
   HTMLDivElement,
@@ -54,7 +54,7 @@ export const CardHeader = React.forwardRef<
 
 CardHeader.displayName = "CardHeader";
 
-export interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {}
+export type CardTitleProps = React.HTMLAttributes<HTMLHeadingElement>;
 
 export const CardTitle = React.forwardRef<
   HTMLHeadingElement,
@@ -63,7 +63,7 @@ export const CardTitle = React.forwardRef<
   return (
     <h3
       ref={ref}
-      className={cn("text-lg font-bold text-primary tracking-tight", className)}
+      className={cn("text-lg font-bold text-heading tracking-tight", className)}
       {...props}
     >
       {children}
@@ -73,8 +73,8 @@ export const CardTitle = React.forwardRef<
 
 CardTitle.displayName = "CardTitle";
 
-export interface CardDescriptionProps
-  extends React.HTMLAttributes<HTMLParagraphElement> {}
+export type CardDescriptionProps =
+  React.HTMLAttributes<HTMLParagraphElement>;
 
 export const CardDescription = React.forwardRef<
   HTMLParagraphElement,
@@ -93,7 +93,7 @@ export const CardDescription = React.forwardRef<
 
 CardDescription.displayName = "CardDescription";
 
-export interface CardContentProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type CardContentProps = React.HTMLAttributes<HTMLDivElement>;
 
 export const CardContent = React.forwardRef<
   HTMLDivElement,
@@ -108,7 +108,7 @@ export const CardContent = React.forwardRef<
 
 CardContent.displayName = "CardContent";
 
-export interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type CardFooterProps = React.HTMLAttributes<HTMLDivElement>;
 
 export const CardFooter = React.forwardRef<
   HTMLDivElement,

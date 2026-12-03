@@ -45,9 +45,9 @@ const AdminDashboard: React.FC = () => {
         const data = await api.getAllComments();
         setAllComments(data);
       }
-    } catch (error: any) {
-      if (error.response?.status === 401) logout();
-      console.error(`Failed to fetch ${activeTab}`, error);
+    } catch (_error: any) {
+      if (_error.response?.status === 401) logout();
+      console.error(`Failed to fetch ${activeTab}`, _error);
     } finally {
       setLoading(false);
     }
@@ -70,8 +70,8 @@ const AdminDashboard: React.FC = () => {
     try {
       await api.deletePost(slug);
       setPosts(posts.filter((p) => p.slug !== slug));
-    } catch (error: any) {
-      alert(error.response?.data?.detail || "Failed to delete post");
+    } catch (_error: any) {
+      alert(_error.response?.data?.detail || "Failed to delete post");
     }
   };
 
@@ -84,8 +84,8 @@ const AdminDashboard: React.FC = () => {
     try {
       await api.deleteUser(username);
       setUsers(users.filter(u => u.username !== username));
-    } catch (error: any) {
-      alert(error.response?.data?.detail || "Failed to delete user");
+    } catch (_error: any) {
+      alert(_error.response?.data?.detail || "Failed to delete user");
     }
   };
 
@@ -95,8 +95,8 @@ const AdminDashboard: React.FC = () => {
     try {
       const updatedUser = await api.updateUserRole(username, newRole);
       setUsers(users.map(u => u.username === username ? updatedUser : u));
-    } catch (error: any) {
-      alert(error.response?.data?.detail || "Failed to update role");
+    } catch (_error: any) {
+      alert(_error.response?.data?.detail || "Failed to update role");
     }
   };
 
@@ -107,8 +107,8 @@ const AdminDashboard: React.FC = () => {
       setAllComments(allComments.map(c =>
         c.id === id ? { ...c, is_deleted: true, content: "[Deleted]", username: "[deleted]" } : c
       ));
-    } catch (error: any) {
-      alert(error.response?.data?.detail || "Failed to delete comment");
+    } catch (_error: any) {
+      alert(_error.response?.data?.detail || "Failed to delete comment");
     }
   };
 
@@ -132,7 +132,7 @@ const AdminDashboard: React.FC = () => {
         return pubDateTime > new Date();
       }
       return false;
-    } catch (e) {
+    } catch {
       return false;
     }
   };

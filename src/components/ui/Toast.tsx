@@ -82,7 +82,7 @@ export function useToast() {
   const [toasts, setToasts] = React.useState<ToastProps[]>([]);
 
   const toast = (props: Omit<ToastProps, "id" | "onClose">) => {
-    const id = Math.random().toString(36).slice(2);
+    const id = crypto.randomUUID();
     setToasts((prev) => [...prev, { ...props, id, onClose: () => removeToast(id) }]);
   };
 

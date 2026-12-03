@@ -1,6 +1,7 @@
 import React from "react";
 import Header from "../components/Header";
 import ReadingProgress from "../components/ReadingProgress";
+import SiteFooter from "../components/SiteFooter";
 import { ToastContainer } from "../components/ui/Toast";
 
 interface LayoutProps {
@@ -16,15 +17,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       <main className="min-h-[70vh]">
         <div className="page-container">{children}</div>
       </main>
-
-      <footer className="border-t border-border py-12 mt-20">
-        <div className="page-container text-center">
-          <p className="text-faint text-sm italic">
-            &copy; {new Date().getFullYear()} Nexus Blog. Built with React &
-            FastAPI.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

@@ -1,1 +1,38 @@
-/usr/bin/npx lint-staged
+#!/bin/sh
+# Husky pre-commit hook — runs lint-staged (tsc --noEmit --skipLibCheck on staged TS/TSX)
+# Git hooks may run with a constrained PATH or inside a Flatpak sandbox (e.g. GitHub Desktop).
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+REPO_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
+
+export PATH="$PATH:$REPO_ROOT/node_modules/.bin:/usr/local/bin:/usr/bin:/bin"
+
+NODE="$(command -v node 2>/dev/null || true)"
+
+if [ -z "$NODE" ]; then
+  for cand in /usr/local/bin/node /usr/bin/node /usr/bin/node-22 /opt/node/bin/node /bin/node "$HOME"/.nvm/versions/node/*/bin/node; do
+    if [ -x "$cand" ] 2>/dev/null; then
+      NODE="$cand"
+      break
+    fi
+  done
+fi
+
+if [ -z "$NODE" ] && [ -f /.flatpak-info ] && [ -z "${HUSKY_FLATPAK_HOST:-}" ] && command -v flatpak-spawn >/dev/null 2>&1; then
+  set -- sh "$SCRIPT_DIR/$(basename -- "$0")" "$@"
+  for var in GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR HUSKY; do
+    eval "is_set=\${$var+x}"
+    if [ -n "$is_set" ]; then
+      eval "set -- \"--env=$var=\$$var\" \"\$@\""
+    fi
+  done
+  exec flatpak-spawn --host --watch-bus --env=HUSKY_FLATPAK_HOST=1 "$@"
+fi
+
+if [ -z "$NODE" ]; then
+  echo "husky/pre-commit: node binary not found" >&2
+  exit 1
+fi
+
+export PATH="$(dirname -- "$NODE"):$REPO_ROOT/node_modules/.bin:$PATH"
+exec "$NODE" "$REPO_ROOT/node_modules/.bin/lint-staged" "$@"

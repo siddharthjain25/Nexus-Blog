@@ -24,7 +24,7 @@ const Register: React.FC = () => {
         role: "reader",
       });
       navigate("/");
-    } catch (err) {
+    } catch {
       // Error is handled in AuthContext
     }
   };

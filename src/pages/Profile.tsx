@@ -36,7 +36,7 @@ const Profile: React.FC = () => {
       setPassword("");
       setSuccessMessage("Profile updated successfully!");
       setTimeout(() => setSuccessMessage(null), 3000);
-    } catch (err) {
+    } catch {
       // Error is handled in AuthContext
     }
   };
@@ -63,7 +63,7 @@ const Profile: React.FC = () => {
           {!isEditing && (
             <button
               onClick={() => setIsEditing(true)}
-              className="btn btn-sm btn-accent"
+              className="btn btn-sm btn-secondary"
             >
               <Edit2 size={16} /> Edit profile
             </button>
@@ -186,7 +186,7 @@ const Profile: React.FC = () => {
             <div className="flex gap-3">
               <button
                 onClick={logout}
-                className="btn btn-sm btn-error text-error hover:text-error-hover"
+                className="btn btn-sm btn-error text-error hover:text-error"
               >
                 <LogOut size={16} /> Sign out
               </button>
